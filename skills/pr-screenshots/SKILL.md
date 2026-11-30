@@ -10,7 +10,7 @@ Reviewers judge a visible change from the PR body, without checking out the bran
 `shot-diff` makes the pairs: it opens two pages in Chrome, marks what differs and crops each image to it.
 
 ```
-npx @yannickbaudraz/shot-diff@0.7.0 --help
+npx @yannickbaudraz/shot-diff@0.8.1 --help
 ```
 
 Run that first. The steps below say what each run must achieve; `--help` says which option achieves it.
