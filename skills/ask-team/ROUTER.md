@@ -18,6 +18,7 @@ Before naming any skill, look it up in [REGISTRY.md](REGISTRY.md): its exact com
    **Step <n>, <name>.** <why it is next: its input exists and its output does not>
    **Session:** <which session runs it>
    **Gate:** <what the user approves before the step after it, or none>
+   **Upgrade:** <only when FLOW.md's Workflow commit says so; otherwise no line>
 
    **Next**
    ```
@@ -59,4 +60,4 @@ A suspected security incident or vulnerability, live or only reported, takes the
 
 ## Maintenance
 
-After installing, removing or updating a skill of this workflow, or changing SKILL.md, ROUTER.md or FLOW.md, update [REGISTRY.md](REGISTRY.md), its Does line included, and run `python3 ~/.claude/skills/ask-team/scripts/check-registry.py`. It checks that every skill these files name is in the registry, that each skill's visibility matches the settings, that no skill calls one Claude cannot load, that the step contracts close, through `scripts/check-contracts.py`, and that the workflow page can still be built from these files and the registry. CI runs the contract check on every pull request. The contract check proves that no hand-off is missing, not that a skill does what its row says; `tests/routing/run.py` in this repo runs this router on fixture projects and checks the command it answers. Run it after changing them, in both modes. When a real project gets a wrong answer, add its state as a scenario there before fixing the router. GitHub publishes that page on every push to `main`.
+After installing, removing or updating a skill of this workflow, or changing SKILL.md, ROUTER.md or FLOW.md, update [REGISTRY.md](REGISTRY.md), its Does line included, and run `python3 ~/.claude/skills/ask-team/scripts/check-registry.py`. It checks that every skill these files name is in the registry, that each skill's visibility matches the settings, that no skill calls one Claude cannot load, that the step contracts close, through `scripts/check-contracts.py`, that the upgrade entries are well formed and in order, and that the workflow page can still be built from these files and the registry. CI runs the contract check on every pull request. The contract check proves that no hand-off is missing, not that a skill does what its row says; `tests/routing/run.py` in this repo runs this router on fixture projects and checks the command it answers. Run it after changing them, in both modes. When a real project gets a wrong answer, add its state as a scenario there before fixing the router. GitHub publishes that page on every push to `main`.

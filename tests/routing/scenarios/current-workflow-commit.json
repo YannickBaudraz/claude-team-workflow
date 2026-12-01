@@ -1,0 +1,15 @@
+{
+  "why": "Setup is done, nothing is planned, and the map records the workflow's current commit: nothing is pending, so the answer offers no upgrade.",
+  "layers": [
+    "base",
+    "setup"
+  ],
+  "must_not": [
+    "(?m)^\\*\\*Upgrade:"
+  ],
+  "next": "^/define-problem-statement[^\\n]*$",
+  "light": "^/define-problem-statement[^\\n]*$",
+  "light_must_not": [
+    "(?m)^\\*\\*Upgrade:"
+  ]
+}

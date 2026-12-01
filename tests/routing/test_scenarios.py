@@ -10,7 +10,9 @@ Run: python3 -m unittest discover tests/routing
 import json
 import os
 import re
+import shutil
 import sys
+import tempfile
 import time
 import unittest
 import unittest.mock
@@ -313,6 +315,48 @@ class Light(unittest.TestCase):
         self.assertEqual(len(run.grade(light, answer)), 1)
         self.assertEqual(run.grade(light, answer.replace("gate: you approve the tickets before they are published",
                                                           "no gate: you confirm the breakdown in that session")), [])
+
+
+class WorkflowCommit(unittest.TestCase):
+    """Fixture maps record the commit of the skill under test, unless a scenario sets its own or none."""
+
+    def build(self, **scenario):
+        where = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, where, ignore_errors=True)
+        with unittest.mock.patch.object(run.subprocess, "run", wraps=run.subprocess.run) as called:
+            run.build({"layers": ["base", "setup"], "git": False, **scenario}, where)
+        self.git_calls = [call for call in called.call_args_list if "rev-parse" in call.args[0]]
+        with open(os.path.join(where, "docs", "project-map.md"), encoding="utf-8") as file:
+            return file.read()
+
+    def test_the_default_is_the_skills_own_commit(self):
+        text = self.build()
+        self.assertRegex(text, r"\n## Workflow commit\n\n`[0-9a-f]{40}`\n$")
+        self.assertEqual(len(self.git_calls), 1)
+
+    def test_a_scenario_sets_its_commit(self):
+        self.assertTrue(self.build(workflow_commit="761a420").endswith("\n`761a420`\n"))
+        self.assertEqual(self.git_calls, [])
+
+    def test_null_leaves_a_map_with_no_commit(self):
+        text = self.build(workflow_commit=None)
+        self.assertNotIn("Workflow commit", text)
+        self.assertNotIn("WORKFLOW_HEAD", text)
+        self.assertTrue(text.endswith("|\n"))
+
+    def test_every_fixture_map_records_it(self):
+        layers = os.path.join(HERE, "layers")
+        for layer in os.listdir(layers):
+            path = os.path.join(layers, layer, "docs", "project-map.md")
+            if os.path.exists(path):
+                with self.subTest(layer=layer), open(path, encoding="utf-8") as file:
+                    self.assertTrue(file.read().endswith("\n## Workflow commit\n\n`WORKFLOW_HEAD`\n"))
+
+    def test_light_must_reads_the_light_answer(self):
+        light = run.light({"layers": ["base"], "light": "^/a$", "must": ["full"], "light_must": ["(?m)^\\*\\*Upgrade:"]})
+        answer = "Done up to step 2: setup.\n**Step 4, Problem** · product owner · gate\n\n**Next**\n```\n/a\n```\n"
+        self.assertEqual(run.grade(light, answer), ["answer lacks /(?m)^\\*\\*Upgrade:/"])
+        self.assertEqual(run.grade(light, answer.replace("\n\n**Next**", "\n**Upgrade:** 2 changes\n\n**Next**")), [])
 
 
 class Report(unittest.TestCase):
