@@ -28,3 +28,7 @@
 | Coding standards | repo: `CODING_STANDARDS.md` | | developers | The reviewer reads it with the diff. |
 | Research notes | repo: `docs/research/` | | | |
 | Retros | repo: `docs/retros/` | | | |
+
+## Workflow commit
+
+`WORKFLOW_HEAD`

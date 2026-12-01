@@ -65,6 +65,12 @@ One row per kind of document this project produces. When a new kind appears, dec
 
 When a domain doc exists, it is the source of truth for the domain and its owner decides its content. This repo's glossary narrows it to the terms the code uses. A disagreement between the two becomes a question to the domain doc's owner, never an edit on either side.
 
+## Workflow commit
+
+The team workflow's commit that this project was set up with or last upgraded to. `/project-setup` writes it, and `/project-setup upgrade` moves it forward.
+
+`<full commit>`
+
 ## Pointer for the repo
 
 Put this in the repo's `CLAUDE.md` (or `AGENTS.md`), whichever exists, when this map lives outside the repo:

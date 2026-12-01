@@ -1,0 +1,17 @@
+{
+  "why": "Setup is done and nothing is planned, but the map records a workflow commit older than later changes to what a project holds: the upgrade is offered above Next and first in After that, and the Next block keeps the project's own step.",
+  "layers": [
+    "base",
+    "setup"
+  ],
+  "workflow_commit": "761a420af8d59176f94942f7449c8ebcc1eb8693",
+  "must": [
+    "(?m)^\\*\\*Upgrade:\\*\\*.*/project-setup upgrade",
+    "(?s)\\*\\*After that:\\*\\*.*/project-setup upgrade"
+  ],
+  "next": "^/define-problem-statement[^\\n]*$",
+  "light": "^/define-problem-statement[^\\n]*$",
+  "light_must": [
+    "(?m)^\\*\\*Upgrade:\\*\\*.*/project-setup upgrade"
+  ]
+}

@@ -6,7 +6,8 @@ matches its frontmatter and ~/.claude/settings.json (for a skill denied per
 project, the project settings template, and its frontmatter and the user settings
 leave it loadable elsewhere), no other row lists a denied skill as callable, every
 skill it calls can actually be called, and it says what it does. Every skill SKILL.md names is in
-the registry, the step contracts close (check-contracts.py), and the workflow page
+the registry, the step contracts close (check-contracts.py), the upgrade entries are well formed and
+oldest first (upgrade.py --check), and the workflow page
 can still be built from SKILL.md and the registry. Exit code 1 when anything is wrong.
 """
 import glob
@@ -28,6 +29,7 @@ ROUTER = [os.path.join(os.path.dirname(REGISTRY), name) for name in ("SKILL.md",
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))
 BUILD_PAGE = os.path.join(REPO, "docs", "build-workflow.py")
 CONTRACTS = os.path.join(os.path.dirname(os.path.realpath(__file__)), "check-contracts.py")
+UPGRADE = os.path.join(os.path.dirname(os.path.realpath(__file__)), "upgrade.py")
 SETTINGS = json.load(open(f"{HOME}/.claude/settings.json"))
 def plugin_file(name, default):
     """A file in ~/.claude/plugins, or `default` before Claude Code has written it (a fresh machine)."""
@@ -212,6 +214,13 @@ contracts = subprocess.run([sys.executable, CONTRACTS], capture_output=True, tex
 problems += [line[len("PROBLEM "):] for line in contracts.stdout.splitlines() if line.startswith("PROBLEM ")]
 if contracts.returncode and not contracts.stdout.count("PROBLEM "):
     problems.append((contracts.stderr or contracts.stdout).strip())
+
+# Its commits need the full history, which CI's shallow checkout lacks: it runs here, not in CI.
+if os.path.exists(UPGRADE):
+    upgrades = subprocess.run([sys.executable, UPGRADE, "--check"], capture_output=True, text=True)
+    problems += [line[len("PROBLEM "):] for line in upgrades.stdout.splitlines() if line.startswith("PROBLEM ")]
+    if upgrades.returncode and not upgrades.stdout.count("PROBLEM "):
+        problems.append((upgrades.stderr or upgrades.stdout).strip())
 
 if os.path.exists(BUILD_PAGE):
     page = subprocess.run([sys.executable, BUILD_PAGE, "--check"], capture_output=True, text=True)

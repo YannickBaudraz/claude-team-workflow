@@ -1,12 +1,15 @@
 ---
 name: project-setup
-description: "Set up a project for the team workflow, new or existing: record its facts, decide its tools and where each kind of document lives, write the project map, and place the conventions."
+description: "Set up a project for the team workflow, new or existing: record its facts, decide its tools and where each kind of document lives, write the project map, and place the conventions. With upgrade, bring a project set up earlier up to date."
+argument-hint: "[upgrade]"
 disable-model-invocation: true
 ---
 
 # Project setup
 
 Runs before any planning: after discovery (`/grill-with-docs`) for a new project, or when an **existing codebase** joins the workflow, where the repo itself is the context. Its output is the **project map**: the facts about the project that decide which steps run, which tools it uses and where each kind of document lives, read by agents and people alike. Templates live in `~/.claude/skills/ask-team/templates/`.
+
+With the argument **upgrade**, skip to [Upgrade](#upgrade).
 
 Placement is decided from this project's context, never from a default list. Some answers are obvious; many depend on the situation (a database shared by several apps, a domain owned by non-developers, a project small enough to keep everything in the repo). What the repo already has outranks the templates: they fill gaps, they replace nothing.
 
@@ -60,7 +63,7 @@ Done when every row has a place and a reason, and the user has approved the tabl
 
 ## 4. Write the map and the pointer
 
-Write the map where step 3 put it, with its Project facts table dated today and, for a client project, its Client section; delete that section for any other kind. When it lives outside the repo, add the pointer from the template to the repo's `CLAUDE.md` or `AGENTS.md`, whichever exists; ask which to create when neither does. Add the template's writing line to the same file in every project, so each session loads `technical-writing` before it writes a document. The pointer and the writing line are the only lines this step adds to that file.
+Write the map where step 3 put it, with its Project facts table dated today and, for a client project, its Client section; delete that section for any other kind. Its Workflow commit section holds the commit `git -C ~/.claude/skills/ask-team rev-parse HEAD` prints. When it lives outside the repo, add the pointer from the template to the repo's `CLAUDE.md` or `AGENTS.md`, whichever exists; ask which to create when neither does. Add the template's writing line to the same file in every project, so each session loads `technical-writing` before it writes a document. The pointer and the writing line are the only lines this step adds to that file.
 
 Move anything discovery already wrote (glossary terms, ADRs) when the map puts it elsewhere.
 
@@ -110,3 +113,16 @@ Done when `git ls-files` lists both files, the user approved them, and the user 
 Tell the user to type `/setup-matt-pocock-skills` next, with the tracker and the labels from the map; when the tracker already has open issues, add one line to the tracker doc it writes: issues opened before today's date have not been triaged. Add one more line to it: a document is approved when it ends with `Approved by <name> on <date>`, written when the user approves it. Name `/ci-cd-and-automation` only when the repo has no CI and has code to build.
 
 When `/change-request` sent the user here, the change continues in this session. Otherwise point them to `/ask-team` for the next step.
+
+## Upgrade
+
+`/project-setup upgrade` brings a project set up earlier up to date with the workflow. It applies the entries of `templates/upgrades.md` whose change came after the project's workflow commit, and opens them as one pull request. It is safe to run twice.
+
+1. **Find what is pending.** If the pull request of an earlier upgrade, from its `workflow-upgrade` branch, is still open, name it and stop. Otherwise switch to the default branch and bring it up to date from the remote, so the run reads the map and files as merged. Read the commit in the project map's Workflow commit section, and run `python3 ~/.claude/skills/ask-team/scripts/upgrade.py <that commit>`, with no commit when the map records none. If it lists nothing pending, say the project is up to date and stop. If it cannot decide, tell the user what it printed and stop.
+2. **Apply each pending entry**, oldest first, as its steps say. Each step checks first and changes only what differs. Before you change a line the repo wrote in its own words, show the change to the user. If a step applies only to some projects, skip it in the others and keep the reason for the pull request. If a step needs the user's answers, ask them as step 2 does. For a step that changes `.claude/`, run step 6's ignore check.
+3. **Record the commit.** Write the commit `git -C ~/.claude/skills/ask-team rev-parse HEAD` prints in the map's Workflow commit section, and add the section from the template when the map has none. If the map lives in a documentation tool, the pull request cannot carry this change: give the user the line to write there once the pull request is merged.
+4. **Open one pull request.** Commit the changes on a new `workflow-upgrade` branch from the default branch, replacing one left by an earlier upgrade, and open one pull request with its body written by `write-pr-description`: what each applied entry changed, and each skipped step with its reason. The user merges it.
+
+Done when the pull request is open, or the run said why nothing changes.
+
+Each later change to what a project holds adds its entry to `templates/upgrades.md`, and this run applies it unchanged.
