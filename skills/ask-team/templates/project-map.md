@@ -37,8 +37,10 @@ Only for a project whose kind is client; delete this section otherwise. When the
 | Brand guidelines and accessibility obligations | <links, or none> |
 | Acceptance terms | <the window, the criteria and who signs>; copied into the definition of done |
 | Security and privacy obligations | <from the contract, or none> |
-| Accounts and secrets | <who owns each>. The client's own accounts are used where possible. |
-| At handover | <the documents the client keeps, and where>; every access to the client's accounts and data is removed |
+| Accounts and secrets | <who owns each>. The client's own accounts are used where possible, for monitoring and backups too. |
+| Incident contact | <role, and the name; in a public repo, the role only, the name kept where the section links>; <the contract's notification window, or none>. On every client project, the developer tells this contact of an incident within the contract's window, when the contract sets one. Where the developer processes the client's data for the client, the developer tells this contact without undue delay, or within the contract's window when it is shorter. To be confirmed with legal advice, outside the workflow. |
+| Support and response terms | <the support hours, the response time the contract promises (one that one person can keep), and who answers>; copied into the definition of done |
+| At handover | <the documents the client keeps, and where>, with, once each exists, ARCHITECTURE.md, the runbooks, the postmortems, the last restore drill's record and the access inventory; <who operates the product afterwards>; every access to the client's accounts and data is removed |
 
 ## Where each kind of document lives
 

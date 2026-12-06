@@ -41,7 +41,7 @@ For a new project, read what discovery produced: the conversation, the repo's `G
   - Kind: personal, client or sold. Personal is the fallback: a project whose kind is not set runs as a personal one, and every step the kind turns on names it.
   - Exposure: local only, known people (such as a client's staff), or public internet.
   - Data: no personal data, ordinary personal data, or sensitive data, money or credentials.
-- For a client project, the client's part of the map: the client's approver; where the client reads, published copies of the repo's documents or a shared documentation tool, with internal notes kept apart; the client's brand guidelines and accessibility obligations; the contract's acceptance terms (the window, the criteria, who signs); the client's security and privacy obligations; who owns each account and secret, using the client's own accounts where possible; and, at handover, which documents the client keeps and where, and the removal of every access to the client's accounts and data.
+- For a client project, the client's part of the map: the client's approver; where the client reads, published copies of the repo's documents or a shared documentation tool, with internal notes kept apart; the client's brand guidelines and accessibility obligations; the contract's acceptance terms (the window, the criteria, who signs); the client's security and privacy obligations; who owns each account and secret, using the client's own accounts where possible, for monitoring and backups too; the client's incident contact and the contract's notification window, so the contact is known before an incident; the contract's support and response terms (the support hours, the response time, who answers), checking that one person can keep that response and, if one person cannot, telling the user before the terms are recorded; and, at handover, which documents the client keeps and where, among them ARCHITECTURE.md, the runbooks, the postmortems, the last restore drill's record and the access inventory once each exists, who operates the product afterwards, and the removal of every access to the client's accounts and data.
 
 Done when every tool is named (or explicitly "none"), every project fact has a value, for a client project every row of the Client section has an answer (or an explicit "none"), and the user has confirmed the answers.
 
@@ -73,9 +73,9 @@ For each convention, the repo's own file wins when it has one: the map points at
 
 Setup adds no PR template: `write-pr-description` writes each PR body. A template the repo already has stays, and that skill follows it.
 
-For a client project, add the contract's acceptance terms to the definition of done as items, whether it is the repo's own file or the template's copy: the acceptance window, the criteria, and who signs. In a public repo, who signs is named by role only, and anything the contract keeps confidential stays where the map's Client section links. Show each added line to the user for approval.
+For a client project, add the contract's acceptance terms and its support and response terms to the definition of done as items, whether it is the repo's own file or the template's copy: the acceptance window, the criteria, and who signs; the support hours, the response time, and who answers. In a public repo, who signs and who answers are named by role only, and anything the contract keeps confidential stays where the map's Client section links. Show each added line to the user for approval.
 
-Done when each convention exists where the map says, for a client project the definition of done holds the acceptance terms, every added line was approved, and the user has seen the list.
+Done when each convention exists where the map says, for a client project the definition of done holds the acceptance terms and the support and response terms, every added line was approved, and the user has seen the list.
 
 ## 6. Guard the merge
 
