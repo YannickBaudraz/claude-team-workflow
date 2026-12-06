@@ -45,7 +45,7 @@ Before naming any skill, look it up in [REGISTRY.md](REGISTRY.md): its exact com
 A production incident takes the workflow's own route, in this order:
 
 1. It is expedite work: it comes before every other item in flight, a ticket being built included.
-2. The user mitigates: rolls back, turns the flag off or restores, as the runbook's first-response section says when the project has one. With no deploy target, a broken published release is yanked or deprecated. An agent may diagnose, read-only; every act on production is the user's.
+2. The user mitigates: rolls back, turns the flag off or restores, as the runbook's first-response section says when the project has one. With no deploy target, a broken published release is yanked or deprecated. An agent may diagnose, read-only, as `/change-request` allows; every act on production is the user's or the pipeline's.
 3. `/change-request <incident>` fixes it as expedite, with diagnosing-bugs' reproduction, starting from a failing regression test.
 4. When the incident calls for a postmortem, the postmortem follows, and its actions come back through `/change-request <postmortem>`, all in one session.
 

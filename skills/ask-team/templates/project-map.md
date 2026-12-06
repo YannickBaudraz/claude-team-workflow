@@ -11,6 +11,7 @@ Where this project's work and knowledge live, for the people and the agents work
 | Code host | <GitHub / GitLab / Gitea> | <repo URL> | <gh / glab / tea> |
 | CI | <GitHub Actions / GitLab CI / Gitea Actions / none> | <pipeline URL> | <CLI> |
 | Design | <Figma / none> | <file URL> | <MCP server> |
+| Production signals | <redacted excerpts the user exports / a read-only connector, with its read-only scope or role / none: no deploy target> | <where the errors, logs and metrics are> | <excerpts pasted by the user / the connector's read tools, in its fork only> |
 
 ## Project facts
 

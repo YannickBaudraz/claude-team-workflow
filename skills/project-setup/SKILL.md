@@ -31,6 +31,7 @@ For a new project, read what discovery produced: the conversation, the repo's `G
 
 - How big is the project, and who works on it besides the user?
 - Which issue tracker, documentation tool, code host and CI does it use, if any?
+- Once the Deploy target fact below names a target, how do agents read production's errors, logs and metrics, for the map's Production signals row: from redacted excerpts the user exports, or through a read-only connector the user has chosen? Setup offers no connector. A chosen connector is read-only on the provider's side, through a read-only scope or viewer role and the server's own read-only mode where it has one, and the row records which. The data it reaches holds no secrets, and no personal data beyond what `/change-request` lets reach a session.
 - Is the domain shared with other systems or repos, and does a domain doc already exist? Who owns it?
 - Who reads which documents: developers only, or also people who never open the repo?
 - The **project facts**, for the map's Project facts table, each with its reason. For an existing codebase, propose each from what the code shows (a UI framework, a deploy workflow, calls to a model's API, a login), and ask only what it cannot show:
@@ -69,7 +70,7 @@ Move anything discovery already wrote (glossary terms, ADRs) when the map puts i
 For each convention, the repo's own file wins when it has one: the map points at it, and you add only what the workflow needs from the template, showing each added line to the user for approval. When the repo has none, copy the template where the map says, adapted to the project's stack and tools:
 
 - the definition of done, from `definition-of-done.md`;
-- the coding standards, from `coding-standards.md`. The *Enforced by tools* table comes from the commands step 1 found. Keep its test guards row only when the project's CI already runs `test-guards.py` on every pull request, with the command that runs them locally; otherwise drop it, since a row there claims a tool enforces it: `/ci-cd-and-automation` adds it once CI runs them. The judgement calls come from the repo's own guide when it has one; otherwise the section stays empty for retros to grow.
+- the coding standards, from `coding-standards.md`. The *Enforced by tools* table comes from the commands step 1 found. Keep its test guards row only when the project's CI already runs `test-guards.py` on every pull request, with the command that runs them locally; otherwise drop it, since a row there claims a tool enforces it: `/ci-cd-and-automation` adds it once CI runs them. The judgement calls come from the repo's own guide when it has one; otherwise the section holds only the template's logging line, for retros to grow. A repo's own coding standards gain that logging line when they lack one.
 
 Setup adds no PR template: `write-pr-description` writes each PR body. A template the repo already has stays, and that skill follows it.
 
@@ -81,7 +82,10 @@ Done when each convention exists where the map says, for a client project the de
 
 In this project the merge is the user's act. The settings keep the agent from merging a PR, pushing to the default branch or changing a branch rule: a filter against mistakes, not a lock, since the agent works under the user's own login. The same settings deny the skills the workflow's registry (`~/.claude/skills/ask-team/REGISTRY.md`) lists as denied in project settings: each brings a second set of rules for work a workflow step already does, so Claude follows the step's own. The user can still type them, and outside workflow projects they load as before.
 
+No agent session holds a credential or a connector that can change production or read its databases, storage or backups; a connector to cloud, database, deploy or observability tools that can write counts as one. Every act on production, mitigation included, is done by the user or by the pipeline, and a production check that needs a credential runs in the pipeline under a short-lived identity of its own. A credential that reaches a session is treated as exposed and rotated. These rules hold in every session and add no step or gate: an incident makes its work expedite, and lifts no limit on what a session may hold or reach.
+
 - Merge `templates/claude-settings.json` into the repo's `.claude/settings.json`, creating it when absent: keep its other keys, add each deny rule it lacks, and add the hook entry once. Copy `~/.claude/skills/ask-team/hooks/merge-guard.py` to `.claude/hooks/merge-guard.py`. Show the user the diff before writing. A global gitignore may ignore `.claude`: run `git check-ignore -v` on both files, add them with `git add -f` when ignored, and tell the user. Both are committed, so every local session and every single-repository cloud session on this repo carries them; a cloud thread of a Claude project or a cloud session on several repositories does not (FLOW.md, Sessions).
+- When the map's Production signals row names a connector, add to the same settings a deny rule for each of its write tools by name, and a glob for each write verb those tools share, so a write tool the server adds later under one of those verbs is denied too. The connector runs only in a project subagent in `.claude/agents/` that defines the connector inline under `mcpServers`, never in `.mcp.json`, so the main session never lists its tools, and whose `tools` list holds only the connector's read tools and file reading. Claude Code loads that inline server only once the user has trusted the folder. The committed subagent holds no credential: the connector's read-only credential stays out of the repo. When the repo's `.mcp.json` already defines that connector, move it into the subagent, with the user's approval in the same diff. Show the user these lines with the diff, and commit the subagent with the settings.
 - Write the commands the user runs themselves, in a terminal or in shell mode (`!`); the guard refuses them to the agent:
   1. for a new repository whose default branch is not on the remote yet, its first push: `git push -u origin <default branch>`, with setup's files committed on that branch. It comes before any other push, or the code host may take the first branch pushed as the default. The agent may create the remote, without `--push`;
   2. where the code host offers one, the branch rule on the default branch: changes only through a pull request, with no approval required, no force push, no deletion, and no one allowed to bypass it. On GitHub:
@@ -103,7 +107,7 @@ In an existing codebase, whose default branch is already on the remote, setup's 
 
 Once the default branch is on the remote, run `git remote set-head origin --auto`, so the guard knows it. When it is named neither main nor master, add to the deny rules the four `git push` rules of main with its name.
 
-Done when `git ls-files` lists both files, the user approved them, and the user has the commands.
+Done when `git ls-files` lists both files (and the connector's subagent when the map names one), the user approved them, and the user has the commands.
 
 ## 7. Hand over
 
