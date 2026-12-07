@@ -15,6 +15,8 @@ The rules a reviewer checks a diff against. They hold judgement calls only: anyt
 
 <Each rule: one line stating it, one line on why, and an example when the rule is not obvious. Grown by retros: a mistake a reviewer missed becomes a rule here, or a check above when a tool can catch it.>
 
+- Logs carry no secrets, and no personal data beyond need. Why: people and agents read logs to diagnose production, and whatever a log holds reaches whoever reads it.
+
 ## Reviews
 
 - A review ends with a verdict: approve, or request changes.
