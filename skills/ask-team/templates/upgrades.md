@@ -97,3 +97,30 @@ Changes: the project map, and for a client project the definition of done
 
 1. When the map has no Project facts section, add it from `templates/project-map.md`. Fill each row with its value, its reason and today's date, and ask the user as setup step 2 does. When the user prefers to wait, leave the table to the next `/epic-retro`, and say so in the pull request.
 2. Only for a client project: unless the map already has a Client section, add it, and unless the definition of done already holds the contract's acceptance terms, add them, as setup steps 2 and 5 do.
+
+## The client's incident contact and response terms
+
+Landed in: b1d13f805ec9bda2bb4d4612b96a08bcac00c170
+Kind: file edit
+Changes: the project map, the definition of done
+
+1. Only for a client project: unless the map's Client section already has them, add the Incident contact and Support and response terms rows from `templates/project-map.md`, and ask the user for their values as setup step 2 does. In a public repo, keep the contact's name where the section links.
+2. Only for a client project: unless the definition of done already holds the contract's support and response terms, add them beside the acceptance terms, as setup step 5 does, and show each added line to the user for approval.
+
+## What an agent can see and do in production
+
+Landed in: efc8d9f79321a4429b756ed5fafe5dfe7c45fe7c
+Kind: file edit
+Changes: the coding standards, the project map, `.claude/settings.json`, `.claude/agents/`, `.mcp.json`
+
+1. Unless the project's coding standards already have it, add the logging line from `templates/coding-standards.md`.
+2. Only for a project with a deploy target: unless the map already has a Production signals row, add it from `templates/project-map.md`, and ask the user how agents read production, as setup step 2 does.
+3. Only for a project whose Production signals row names a connector: unless they are there, add the connector's deny rules to `.claude/settings.json` and its subagent to `.claude/agents/`, as setup step 6 does. When `.mcp.json` defines the connector, move it into the subagent, with the user's approval.
+
+## A private vulnerability report triaged on its private record
+
+Landed in: ed5876de29390bd4425d70e1c1c163eb17ef801a
+Kind: file edit
+Changes: the tracker doc
+
+1. Unless the tracker doc already holds it, add the line on a report from the private vulnerability intake, the third line of setup step 7.
