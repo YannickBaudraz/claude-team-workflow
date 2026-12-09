@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the workflow changes a project set up earlier still needs, from templates/upgrades.md.
+"""List the workflow changes a project set up earlier still needs, from upgrades.md, beside FLOW.md.
 
     python3 upgrade.py [commit]   the workflow commit the project's map records; none when it records none
     python3 upgrade.py --check    check upgrades.md itself; check-registry.py runs it
@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.realpath(__file__))
-UPGRADES = os.path.join(HERE, "..", "templates", "upgrades.md")
+UPGRADES = os.path.join(HERE, "..", "upgrades.md")
 KINDS = ("file edit", "tracker ticket", "reading rule")
 
 

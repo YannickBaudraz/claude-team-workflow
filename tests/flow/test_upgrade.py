@@ -36,7 +36,6 @@ class Checkout:
     def __init__(self):
         self.root = tempfile.mkdtemp()
         os.makedirs(os.path.join(self.root, "skills", "ask-team", "scripts"))
-        os.makedirs(os.path.join(self.root, "skills", "ask-team", "templates"))
         shutil.copy(os.path.join(ASK_TEAM, "scripts", "upgrade.py"),
                     os.path.join(self.root, "skills", "ask-team", "scripts"))
         self.git("init", "-q", "-b", "main")
@@ -49,7 +48,7 @@ class Checkout:
     def add(self, text, commit=True):
         """Append to upgrades.md, and commit it unless told not to; returns the new HEAD."""
         self.text += text
-        with open(os.path.join(self.root, "skills", "ask-team", "templates", "upgrades.md"), "w") as out:
+        with open(os.path.join(self.root, "skills", "ask-team", "upgrades.md"), "w") as out:
             out.write(self.text)
         if commit:
             self.git("add", "-A")

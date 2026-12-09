@@ -120,7 +120,7 @@ When `/change-request` sent the user here, the change continues in this session.
 
 ## Upgrade
 
-`/project-setup upgrade` brings a project set up earlier up to date with the workflow. It applies the entries of `templates/upgrades.md` whose change came after the project's workflow commit, and opens them as one pull request. It is safe to run twice.
+`/project-setup upgrade` brings a project set up earlier up to date with the workflow. It applies the entries of `~/.claude/skills/ask-team/upgrades.md` whose change came after the project's workflow commit, and opens them as one pull request. It is safe to run twice.
 
 1. **Find what is pending.** If the pull request of an earlier upgrade, from its `workflow-upgrade` branch, is still open, name it and stop. Otherwise switch to the default branch and bring it up to date from the remote, so the run reads the map and files as merged. Read the commit in the project map's Workflow commit section, and run `python3 ~/.claude/skills/ask-team/scripts/upgrade.py <that commit>`, with no commit when the map records none. If it lists nothing pending, say the project is up to date and stop. If it cannot decide, tell the user what it printed and stop.
 2. **Apply each pending entry**, oldest first, as its steps say. Each step checks first and changes only what differs. Before you change a line the repo wrote in its own words, show the change to the user. If a step applies only to some projects, skip it in the others and keep the reason for the pull request. If a step needs the user's answers, ask them as step 2 does. For a step that changes `.claude/`, run step 6's ignore check.
@@ -129,4 +129,4 @@ When `/change-request` sent the user here, the change continues in this session.
 
 Done when the pull request is open, or the run said why nothing changes.
 
-Each later change to what a project holds adds its entry to `templates/upgrades.md`, and this run applies it unchanged.
+Each later change to what a project holds adds its entry to `~/.claude/skills/ask-team/upgrades.md`, and this run applies it unchanged.
