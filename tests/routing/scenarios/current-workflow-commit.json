@@ -5,11 +5,11 @@
     "setup"
   ],
   "must_not": [
-    "(?m)^\\*\\*Upgrade:"
+    "(?m)^\\*\\*Upgrade"
   ],
   "next": "^/define-problem-statement[^\\n]*$",
   "light": "^/define-problem-statement[^\\n]*$",
   "light_must_not": [
-    "(?m)^\\*\\*Upgrade:"
+    "(?m)^\\*\\*Upgrade"
   ]
 }

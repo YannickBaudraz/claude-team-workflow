@@ -18,7 +18,7 @@ Before naming any skill, look it up in [REGISTRY.md](REGISTRY.md): its exact com
    **Step <n>, <name>.** <why it is next: its input exists and its output does not>
    **Session:** <which session runs it>
    **Gate:** <what the user approves before the step after it, or none>
-   **Upgrade:** <only when FLOW.md's Workflow commit says so; otherwise no line>
+   **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line>
 
    **Next**
    ```

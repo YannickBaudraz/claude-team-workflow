@@ -26,7 +26,7 @@ A quick check between two steps. Read [FLOW.md](FLOW.md), and of [REGISTRY.md](R
    ~~~markdown
    Done up to step <n>: <what the probes found, in one line>
    **Step <n>, <name>** · <its session> · <its gate, or no gate>
-   **Upgrade:** <only when FLOW.md's Workflow commit says so; otherwise no line>
+   **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line>
 
    **Next**
    ```

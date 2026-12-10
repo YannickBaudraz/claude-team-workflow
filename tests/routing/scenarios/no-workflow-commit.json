@@ -1,17 +1,19 @@
 {
-  "why": "A map written before maps recorded the workflow commit counts as older than every change: the upgrade is offered, and the Next block keeps the project's own step.",
+  "why": "A map written before maps recorded the workflow commit counts as older than every change: a warning above Next recommends the upgrade, After that does not name it, and the Next block keeps the project's own step.",
   "layers": [
     "base",
     "setup"
   ],
   "workflow_commit": null,
   "must": [
-    "(?m)^\\*\\*Upgrade:\\*\\*.*/project-setup upgrade",
-    "(?s)\\*\\*After that:\\*\\*.*/project-setup upgrade"
+    "(?m)^\\*\\*Upgrade recommended:\\*\\*.*/project-setup upgrade"
   ],
   "next": "^/define-problem-statement[^\\n]*$",
   "light": "^/define-problem-statement[^\\n]*$",
   "light_must": [
-    "(?m)^\\*\\*Upgrade:\\*\\*.*/project-setup upgrade"
+    "(?m)^\\*\\*Upgrade recommended:\\*\\*.*/project-setup upgrade"
+  ],
+  "must_not": [
+    "(?s)\\*\\*After that:\\*\\*.*/project-setup upgrade"
   ]
 }
