@@ -17,3 +17,7 @@ The domain terms this repo's code uses, one entry per term. It starts empty and 
 **Standard security class**: The middle security class, for a project that people other than its developer can reach, or that holds ordinary personal data. Below it, Baseline covers a local-only project with no personal data; Standard adds a light threat model, the PRD's security and privacy block, and abuse examples on boundary rules.
 
 **Test guards**: Scans of the files a pull request changes, for every test it deletes and every test it newly skips. The build runs them before it opens the PR, and CI runs them on every PR where it has them. Each listed change needs a one-line reason in the PR's description, which the developer reads before merging. They stand in for the approval of each commit, which only pair mode keeps.
+
+**Upgrade run**: `/project-setup upgrade`, which brings a project set up earlier up to date with the workflow. It applies the upgrade entries whose change came after the project's workflow commit and opens them as one pull request for the developer to merge. The merge moves that commit forward, or for a map kept in a documentation tool, the line the run gives the developer to write there. The router offers it when such an entry is pending.
+
+**Workflow commit**: The commit of the team workflow that a project was set up with or last upgraded to, recorded in its project map. A map that records none counts as older than every upgrade entry.
