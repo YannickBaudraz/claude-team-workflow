@@ -1,17 +1,17 @@
 {
-  "why": "Setup is done and nothing is planned, but the map records a workflow commit older than later changes to what a project holds: a quoted warning before the rest of the answer recommends the upgrade, After that does not name it, and the Next block keeps the project's own step.",
+  "why": "Setup is done and nothing is planned, but the map records a workflow commit older than later changes to what a project holds: a quoted warning at the end of the answer recommends the upgrade, After that does not name it, and the Next block keeps the project's own step.",
   "layers": [
     "base",
     "setup"
   ],
   "workflow_commit": "761a420af8d59176f94942f7449c8ebcc1eb8693",
   "must": [
-    "(?s)(?m)^> \\*\\*Upgrade recommended:\\*\\*[^\\n]*/project-setup upgrade.*^\\| Step \\|"
+    "(?s)(?m)^\\*\\*After that:\\*\\*.*^> \\*\\*Upgrade recommended:\\*\\*[^\\n]*/project-setup upgrade"
   ],
   "next": "^/define-problem-statement[^\\n]*$",
   "light": "^/define-problem-statement[^\\n]*$",
   "light_must": [
-    "(?s)(?m)^> \\*\\*Upgrade recommended:\\*\\*[^\\n]*/project-setup upgrade.*^Done up to step"
+    "(?s)(?m)^\\*\\*Next\\*\\*.*^> \\*\\*Upgrade recommended:\\*\\*[^\\n]*/project-setup upgrade"
   ],
   "must_not": [
     "(?s)\\*\\*After that:\\*\\*.*/project-setup upgrade"

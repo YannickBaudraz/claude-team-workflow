@@ -11,8 +11,6 @@ Before naming any skill, look it up in [REGISTRY.md](REGISTRY.md): its exact com
 3. **Answer** with: what you found for each step up to the frontier (its home and whether it is approved), the step and why it is next, which session to run it in (see Sessions in FLOW.md), what has to be approved before the step after it, the next command with its arguments, and what comes after it. Always in this form, so the user finds each part in the same place:
 
    ~~~markdown
-   > **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line, and the answer starts at the table>
-
    | Step | Home | Found | Approved |
    |---|---|---|---|
    | <each step up to the frontier> | <its home> | <what is there, or **missing**> | <yes and the date, **no**, or no gate> |
@@ -27,6 +25,8 @@ Before naming any skill, look it up in [REGISTRY.md](REGISTRY.md): its exact com
    ```
 
    **After that:** <the steps that follow, in order, each with its command, its gate, and what it leaves when done (its outputs in the step contracts): at least the next one, and on through this session's steps>
+
+   > **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line, and the answer ends at After that>
    ~~~
 
    The table is how the user catches a misread state before running anything: name what you did not find as plainly as what you did. Keep the template's table headers and bold labels exactly as written, in English, whatever language the rest of the answer is in. There is one Next block, always: when a gate or a choice comes before any command can run, it says what the user does first, and never holds a command that cannot run yet; for a choice, it holds one line per option, with nothing between them. Done when the user can paste the Next block and knows where.

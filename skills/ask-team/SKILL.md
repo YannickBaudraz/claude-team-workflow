@@ -24,8 +24,6 @@ A quick check between two steps. Read [FLOW.md](FLOW.md), and of [REGISTRY.md](R
 3. **Answer** in this form and nothing else, its labels exactly as written, and save nothing:
 
    ~~~markdown
-   > **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line, and the answer starts at Done>
-
    Done up to step <n>: <what the probes found, in one line>
    **Step <n>, <name>** · <its session> · <its gate, or no gate>
 
@@ -33,6 +31,8 @@ A quick check between two steps. Read [FLOW.md](FLOW.md), and of [REGISTRY.md](R
    ```
    <the command, with the Arguments of its REGISTRY.md row, or what the user does first>
    ```
+
+   > **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line, and the answer ends at Next>
    ~~~
 
 Hand over instead of guessing. When there is no project map, or the state takes judgement (more than one thing in flight, such as two started epics, or an epic and a sized issue or wayfinder map outside it; an issue no one has triaged; an output there without the input it needs; a choice to offer, such as a project whose roadmap is planned only when wanted with nothing in flight), say what in one line, and put `/ask-team` in the Next block.

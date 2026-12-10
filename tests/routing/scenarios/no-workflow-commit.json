@@ -1,17 +1,17 @@
 {
-  "why": "A map written before maps recorded the workflow commit counts as older than every change: a quoted warning before the rest of the answer recommends the upgrade, After that does not name it, and the Next block keeps the project's own step.",
+  "why": "A map written before maps recorded the workflow commit counts as older than every change: a quoted warning at the end of the answer recommends the upgrade, After that does not name it, and the Next block keeps the project's own step.",
   "layers": [
     "base",
     "setup"
   ],
   "workflow_commit": null,
   "must": [
-    "(?s)(?m)^> \\*\\*Upgrade recommended:\\*\\*[^\\n]*/project-setup upgrade.*^\\| Step \\|"
+    "(?s)(?m)^\\*\\*After that:\\*\\*.*^> \\*\\*Upgrade recommended:\\*\\*[^\\n]*/project-setup upgrade"
   ],
   "next": "^/define-problem-statement[^\\n]*$",
   "light": "^/define-problem-statement[^\\n]*$",
   "light_must": [
-    "(?s)(?m)^> \\*\\*Upgrade recommended:\\*\\*[^\\n]*/project-setup upgrade.*^Done up to step"
+    "(?s)(?m)^\\*\\*Next\\*\\*.*^> \\*\\*Upgrade recommended:\\*\\*[^\\n]*/project-setup upgrade"
   ],
   "must_not": [
     "(?s)\\*\\*After that:\\*\\*.*/project-setup upgrade"
