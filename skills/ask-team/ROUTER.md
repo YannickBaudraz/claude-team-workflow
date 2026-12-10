@@ -11,6 +11,8 @@ Before naming any skill, look it up in [REGISTRY.md](REGISTRY.md): its exact com
 3. **Answer** with: what you found for each step up to the frontier (its home and whether it is approved), the step and why it is next, which session to run it in (see Sessions in FLOW.md), what has to be approved before the step after it, the next command with its arguments, and what comes after it. Always in this form, so the user finds each part in the same place:
 
    ~~~markdown
+   > **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line, and the answer starts at the table>
+
    | Step | Home | Found | Approved |
    |---|---|---|---|
    | <each step up to the frontier> | <its home> | <what is there, or **missing**> | <yes and the date, **no**, or no gate> |
@@ -18,7 +20,6 @@ Before naming any skill, look it up in [REGISTRY.md](REGISTRY.md): its exact com
    **Step <n>, <name>.** <why it is next: its input exists and its output does not>
    **Session:** <which session runs it>
    **Gate:** <what the user approves before the step after it, or none>
-   **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line>
 
    **Next**
    ```
