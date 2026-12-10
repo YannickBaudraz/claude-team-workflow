@@ -9,7 +9,7 @@ Each entry is a `## ` heading, then these lines:
 - **Changes:** the project's files the steps touch.
 - Numbered steps. Each checks first and changes only what differs, so a project already up to date is left alone. A step that applies only to some projects says when. In other projects, the run skips it and says why.
 
-Some pull requests change what a project holds, or how the router reads a project made before them. Each such pull request adds its entry at the end, in the same pull request. `python3 scripts/upgrade.py --check` checks the entries.
+Some pull requests change what a project holds, or how the router reads a project made before them. Each such pull request adds its entry at the end, in the same pull request. `python3 scripts/upgrade.py --check` checks the entries. On every pull request, CI runs `scripts/upgrade-entry.py`. It fails when the pull request changes a file setup copies and adds no entry, unless the description has a line `No upgrade entry: <reason>`. A change that no project needs gives that line. It also fails when an entry that is already in this file is gone.
 
 ## The merge guard
 
