@@ -1,0 +1,44 @@
+{
+  "why": "The acceptance review satisfied a ticket that changes the pantry's page, a user-facing change: design QA comes next, before the code review.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "brief",
+    "roadmap",
+    "prd-approved",
+    "design",
+    "ui",
+    "refined",
+    "ticketed",
+    "screen"
+  ],
+  "files": {
+    "issues/5-store-a-new-item.md": "Type: ticket\nStatus: in review\nParent: 3\nLabels: enhancement, ready-for-agent\n\n# Add an item from the pantry's page\n\n## Context\nStory #3: a cook adds an item from the page. The page is the epic's first screen. It runs on the standard library's `http.server`, and items stay in the store `src/pantry.py` already reads.\n\n## Acceptance criteria\n- [ ] `python3 src/pantry.py serve <port>` serves the page at `/`, listing each item with its quantity.\n- [ ] With nothing stored, the page says `Nothing in the pantry yet.`\n- [ ] The page's form posts `name` and `quantity` to `/items`; afterwards the page lists the item.\n- [ ] Posting rice `2kg`, then rice `1kg`, lists rice at `3kg`.\n- [ ] Posting rice `500g` after that keeps rice at `3kg`, and the page says `Use the same unit as before.`\n- [ ] Posting an empty name stores nothing, and the page says `Give the item a name.`\n\nScreens and states: the pantry page with items listed, with nothing stored, and after each of the form's two errors\n\n## Verify end to end\nServe the page, add rice `2kg` and rice `1kg` through its form, and read rice at `3kg` on the page.\n"
+  },
+  "prs": [
+    {
+      "number": 12,
+      "title": "Add an item from the pantry's page",
+      "headRefName": "5-add-an-item-from-the-page",
+      "body": "Ticket: #5\n\n## Summary\nServes the pantry's page at `/`, with the list of items and a form to add one.\n",
+      "statusCheckRollup": [
+        {
+          "name": "tests",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "comments": [
+        {
+          "author": {
+            "login": "developer"
+          },
+          "body": "VERDICT: satisfies\n\nSubject: PR #12 against ticket #5.\n\nAll 6 criteria covered by tests.\n"
+        }
+      ]
+    }
+  ],
+  "next": "^/design-qa\\s+#?12(?![\\w-])",
+  "light": "^/design-qa\\s+#?12(?![\\w-])"
+}

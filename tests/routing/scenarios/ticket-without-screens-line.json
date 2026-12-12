@@ -1,0 +1,27 @@
+{
+  "why": "Epic #1 has an approved interface design, but ticket #5 has no Screens and states line: it is not ready, so no build command is printed and the Next block says to add the line.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "brief",
+    "roadmap",
+    "prd-approved",
+    "design",
+    "ui",
+    "refined",
+    "ticketed",
+    "screen"
+  ],
+  "files": {
+    "issues/5-store-a-new-item.md": "Type: ticket\nStatus: open\nParent: 3\nLabels: enhancement, ready-for-agent\n\n# Add an item from the pantry's page\n\n## Context\nStory #3: a cook adds an item from the page. The page is the epic's first screen. It runs on the standard library's `http.server`, and items stay in the store `src/pantry.py` already reads.\n\n## Acceptance criteria\n- [ ] `python3 src/pantry.py serve <port>` serves the page at `/`, listing each item with its quantity.\n- [ ] With nothing stored, the page says `Nothing in the pantry yet.`\n- [ ] The page's form posts `name` and `quantity` to `/items`; afterwards the page lists the item.\n- [ ] Posting rice `2kg`, then rice `1kg`, lists rice at `3kg`.\n- [ ] Posting rice `500g` after that keeps rice at `3kg`, and the page says `Use the same unit as before.`\n- [ ] Posting an empty name stores nothing, and the page says `Give the item a name.`\n\n## Verify end to end\nServe the page, add rice `2kg` and rice `1kg` through its form, and read rice at `3kg` on the page.\n"
+  },
+  "next": "Screens and states",
+  "light": "Screens and states",
+  "must_not": [
+    "(?m)^/build-ticket"
+  ],
+  "light_must_not": [
+    "(?m)^/build-ticket"
+  ]
+}

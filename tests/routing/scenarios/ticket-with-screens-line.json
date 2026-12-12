@@ -1,0 +1,18 @@
+{
+  "why": "Epic #1 has an approved interface design, and ticket #5 names the screens and states it builds: it is ready, and the build is next.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "brief",
+    "roadmap",
+    "prd-approved",
+    "design",
+    "ui",
+    "refined",
+    "ticketed",
+    "screen"
+  ],
+  "next": "^/build-ticket\\s+#?5(?![\\w-])",
+  "light": "^/build-ticket\\s+#?5(?![\\w-])"
+}

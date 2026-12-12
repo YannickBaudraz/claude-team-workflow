@@ -1,0 +1,21 @@
+{
+  "why": "Epic #1's PRD now names a page per item that its approved interface design lacks: the epic goes back to step 8 for that screen.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "brief",
+    "roadmap",
+    "prd-approved",
+    "design",
+    "ui",
+    "refined",
+    "ticketed",
+    "screen"
+  ],
+  "files": {
+    "docs/prd/1-walking-skeleton.md": "# PRD: walking skeleton (#1)\n\nInterface: a web page that lists what is in the pantry, with a form to add an item, and a page per item that shows what came in and what was used\n\n## Goals\nA user can record what comes in and what gets used, and list what is there.\n\n## User stories\n1. As a cook, I add an item with a quantity, so the pantry knows I have it (#3).\n2. As a cook, I use some of an item, so the quantity goes down (#4).\n\nApproved by Sam on 2026-10-10\n"
+  },
+  "next": "^/ui-design\\s+#?1(?![\\w-])",
+  "light": "^(/ui-design\\s+#?1(?![\\w-])|/ask-team)"
+}
