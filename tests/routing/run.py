@@ -21,9 +21,12 @@ nothing saved.
     must_not  regexes it must not match, or {"check": <name>} for a check in checks.py it must not fail
     light     a regex the Next block of `/ask-team next` must match (default: not run light)
     light_must_not  as must_not, for the light answer; must and must_not read the full answer only
+    light_must      as must, for the light answer
     prs       the pull requests the stub gh serves (tests/routing/stub/gh), each as gh's --json gives it
     saves     whether the router saves its answer here (default: true)
     git       whether the project is a git repo (default: true)
+    workflow_commit  the commit the project map records in place of WORKFLOW_HEAD, or null for a map that
+              records none (default: the commit of the skill under test, so no upgrade is pending)
 
 `_CLAUDE.md` in a layer becomes the project's CLAUDE.md; under its own name it would load
 as instructions in sessions working on this repo.
@@ -66,7 +69,13 @@ SCENARIOS = os.path.join(HERE, "scenarios")
 TOOLS = ("Read,Glob,Grep,Bash(git log:*),Bash(git status:*),Bash(git worktree list:*),Bash(git rev-parse:*),"
          "Bash(git branch:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh pr checks:*),Bash(gh pr status:*),"
          "Bash(gh pr diff:*),"
-         "Bash(ls:*),Bash(date:*),Write(./.claude/ask-team/**),Edit(./.claude/ask-team/**)")
+         "Bash(ls:*),Bash(date:*),Write(./.claude/ask-team/**),Edit(./.claude/ask-team/**),"
+         "Bash(python3 ~/.claude/skills/ask-team/scripts/upgrade.py:*),"
+         f"Bash(python3 {os.path.expanduser('~/.claude/skills/ask-team/scripts/upgrade.py')}:*)")
+# The workflow checkout the skill under test is linked from, where upgrade.py compares commits; this repo
+# where no skill is linked, as in CI.
+SKILL = os.path.realpath(os.path.expanduser("~/.claude/skills/ask-team"))
+SKILL = SKILL if os.path.isdir(SKILL) else HERE
 GIT = {"GIT_AUTHOR_NAME": "Fixture", "GIT_AUTHOR_EMAIL": "fixture@example.com",
        "GIT_COMMITTER_NAME": "Fixture", "GIT_COMMITTER_EMAIL": "fixture@example.com",
        "GIT_AUTHOR_DATE": "2026-10-01T09:00:00", "GIT_COMMITTER_DATE": "2026-10-01T09:00:00"}
@@ -89,6 +98,7 @@ def build(scenario, where):
     for root, _, files in os.walk(where):
         if "_CLAUDE.md" in files:
             os.replace(os.path.join(root, "_CLAUDE.md"), os.path.join(root, "CLAUDE.md"))
+    record_commit(scenario, where)
     if not scenario.get("git", True):
         return
     env = {**os.environ, **GIT}
@@ -102,6 +112,25 @@ def build(scenario, where):
     for pr in scenario.get("prs", []):
         if pr.get("headRefName") and pr.get("state", "OPEN") == "OPEN":
             subprocess.run(["git", "branch", pr["headRefName"]], cwd=where, env=env, check=True)
+
+
+def record_commit(scenario, where):
+    """Write the workflow commit into each fixture file that holds WORKFLOW_HEAD, or drop its section when
+    the scenario's workflow_commit is null. A commit fixed in the layers would make every scenario offer
+    the upgrade as soon as a later change adds an entry."""
+    def read(path):
+        with open(path, encoding="utf-8") as file:
+            return file.read()
+    paths = [os.path.join(root, name) for root, _, files in os.walk(where) for name in files
+             if name.endswith(".md") and "WORKFLOW_HEAD" in read(os.path.join(root, name))]
+    commit = scenario["workflow_commit"] if "workflow_commit" in scenario else (paths and subprocess.run(
+        ["git", "-C", SKILL, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip())
+    for path in paths:
+        text = read(path)
+        text = (re.sub(r"\n## Workflow commit\n+`WORKFLOW_HEAD`\n?", "", text) if commit is None
+                else text.replace("WORKFLOW_HEAD", commit))
+        with open(path, "w", encoding="utf-8") as out:
+            out.write(text)
 
 
 def grade(scenario, answer):
@@ -307,10 +336,13 @@ def report(scenarios, outcomes, tested, effort):
 
 def light(scenario):
     """The scenario as `/ask-team next` runs it: its light regex for the Next block, nothing saved, and of the
-    checks on the whole answer only light_must_not, since must and must_not are written for the full answer."""
-    kept = {key: value for key, value in scenario.items() if key not in ("must", "must_not", "light_must_not")}
+    checks on the whole answer only light_must and light_must_not, since must and must_not are written for the
+    full answer."""
+    kept = {key: value for key, value in scenario.items()
+            if key not in ("must", "must_not", "light_must", "light_must_not")}
     return {**kept, "mode": "light", "next": scenario["light"], "saves": False,
-            "must_not": scenario.get("light_must_not", [])}
+            "must_not": scenario.get("light_must_not", []),
+            **({"must": scenario["light_must"]} if "light_must" in scenario else {})}
 
 
 def main():

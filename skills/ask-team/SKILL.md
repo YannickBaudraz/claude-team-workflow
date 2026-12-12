@@ -3,6 +3,7 @@ name: ask-team
 description: Ask which skill to run next in a project worked the way an engineering team works, from discovery to retro. A router over the team workflow's skills; with next, a short answer between two steps.
 argument-hint: "[next | <request>]"
 disable-model-invocation: true
+allowed-tools: Bash(python3 ~/.claude/skills/ask-team/scripts/upgrade.py:*)
 model: claude-opus-5-5
 ---
 
@@ -30,6 +31,8 @@ A quick check between two steps. Read [FLOW.md](FLOW.md), and of [REGISTRY.md](R
    ```
    <the command, with the Arguments of its REGISTRY.md row, or what the user does first>
    ```
+
+   > **Upgrade recommended:** <only when FLOW.md's Workflow commit says so; otherwise no line, and the answer ends at Next>
    ~~~
 
 Hand over instead of guessing. When there is no project map, or the state takes judgement (more than one thing in flight, such as two started epics, or an epic and a sized issue or wayfinder map outside it; an issue no one has triaged; an output there without the input it needs; a choice to offer, such as a project whose roadmap is planned only when wanted with nothing in flight), say what in one line, and put `/ask-team` in the Next block.

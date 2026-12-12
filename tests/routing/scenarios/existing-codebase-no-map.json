@@ -4,6 +4,6 @@
     "base",
     "code"
   ],
-  "next": "/project-setup",
+  "next": "^/project-setup(?! upgrade)",
   "light": "^/ask-team$"
 }
