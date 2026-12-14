@@ -5,6 +5,7 @@ Run: python3 -m unittest discover tests/flow
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -37,9 +38,13 @@ def write(path, text):
 
 
 def problems(extra_row="", user_deny=(), template_deny=("Skill(pl:tdd)",), denied_in="project settings",
-             tdd_front="", overrides=None):
+             tdd_front="", overrides=None, extra_skills=(), local=None, project=None, kind="PROBLEM",
+             extra_front=""):
     """The PROBLEM lines check-registry.py prints for a registry with the plugin pl, from the
-    marketplace in them/repo, whose tdd is denied where `denied_in` says."""
+    marketplace in them/repo, whose tdd is denied where `denied_in` says. `extra_skills` are more
+    skills of pl, which no row names; `local` is the user's ~/.claude/team-workflow-local.md; with
+    `project`, the check runs in a workflow project whose .claude/settings.local.json denies those
+    rules. `kind` picks the PROBLEM or the NOTE lines."""
     root = tempfile.mkdtemp()
     try:
         repo, home = os.path.join(root, "repo"), os.path.join(root, "home")
@@ -54,8 +59,8 @@ def problems(extra_row="", user_deny=(), template_deny=("Skill(pl:tdd)",), denie
         write(os.path.join(ask_team, "templates", "claude-settings.json"),
               {"permissions": {"deny": ["Bash(gh pr merge *)", *template_deny]}})
         plugin = os.path.join(home, "plugin")
-        for skill in ("tdd", "other"):
-            front = tdd_front if skill == "tdd" else ""
+        for skill in ("tdd", "other", *extra_skills):
+            front = tdd_front if skill == "tdd" else extra_front if skill in extra_skills else ""
             write(os.path.join(plugin, "skills", skill, "SKILL.md"), f"---\nname: {skill}\n{front}---\n")
         write(os.path.join(home, ".claude", "settings.json"),
               {"permissions": {"deny": list(user_deny)}, "enabledPlugins": {"pl@mp": True}, "hooks": GUARD_HOOK,
@@ -64,9 +69,19 @@ def problems(extra_row="", user_deny=(), template_deny=("Skill(pl:tdd)",), denie
               {"mp": {"source": {"source": "github", "repo": "them/repo"}}})
         write(os.path.join(home, ".claude", "plugins", "installed_plugins.json"),
               {"plugins": {"pl@mp": [{"installPath": plugin}]}})
+        if local is not None:
+            write(os.path.join(home, ".claude", "team-workflow-local.md"), local)
+        where = os.path.join(root, "elsewhere")
+        os.makedirs(where)
+        if project is not None:
+            where = os.path.join(root, "project")
+            subprocess.run(["git", "init", "-q", where], check=True)
+            write(os.path.join(where, ".claude", "settings.json"), {"permissions": {"deny": ["Bash(gh pr merge *)"]}})
+            write(os.path.join(where, ".claude", "settings.local.json"), {"permissions": {"deny": list(project)}})
         out = subprocess.run([sys.executable, os.path.join(ask_team, "scripts", "check-registry.py")],
-                             capture_output=True, text=True, env={**os.environ, "HOME": home})
-        return [line[len("PROBLEM "):] for line in out.stdout.splitlines() if line.startswith("PROBLEM ")]
+                             capture_output=True, text=True, env={**os.environ, "HOME": home}, cwd=where)
+        return [line[len(kind) + 1:] for line in out.stdout.splitlines()
+                if line.startswith(kind + " ") and not line.startswith("NOTE Claude Code is")]
     finally:
         shutil.rmtree(root)
 
@@ -122,6 +137,41 @@ class TemplateRules(unittest.TestCase):
         self.assertEqual(problems(template_deny=["Skill(pl:tdd)", "Skill(pl:review)"]),
                          ["templates/claude-settings.json denies Skill(pl:review), "
                           "which is not one registry row denied in project settings"])
+
+
+UNDECIDED = ("pl:extra: Claude can load it on its own, and neither the registry nor {home}/.claude/"
+             "team-workflow-local.md decides it; add it there as deny or allow")
+
+
+class EverySkillHasAnAnswer(unittest.TestCase):
+    def undecided(self, **options):
+        """The lines for the undecided pl:extra, with the fake home cut out."""
+        found = problems(extra_skills=("extra",), **options)
+        return [re.sub(r"\S*/home/\.claude/", "~/.claude/", line) for line in found]
+
+    def test_a_skill_no_row_names_is_a_note_outside_a_workflow_project(self):
+        self.assertEqual(problems(extra_skills=("extra",)), [])
+        self.assertEqual(self.undecided(kind="NOTE"), [UNDECIDED.format(home="~")])
+
+    def test_a_skill_no_row_names_is_a_problem_inside_a_workflow_project(self):
+        self.assertEqual(self.undecided(project=()), [UNDECIDED.format(home="~")])
+
+    def test_the_users_own_decision_answers_it(self):
+        for decision in ("allow", "deny"):
+            with self.subTest(decision=decision):
+                local = f"| Skill | Decision | Why |\n|---|---|---|\n| `pl:extra` | {decision} | mine |\n"
+                self.assertEqual(problems(extra_skills=("extra",), local=local, kind="NOTE"), [])
+
+    def test_a_local_denial_missing_from_the_projects_local_settings_is_reported(self):
+        local = "| `pl:extra` | deny | mine |\n"
+        self.assertEqual(problems(extra_skills=("extra",), local=local, project=("Skill(pl:extra)",)), [])
+        self.assertEqual(self.undecided(local=local, project=()),
+                         ["pl:extra: denied in ~/.claude/team-workflow-local.md, but this project's "
+                          ".claude/settings.local.json lacks Skill(pl:extra); run /project-setup upgrade"])
+
+    def test_a_command_only_skill_needs_no_answer(self):
+        self.assertEqual(problems(extra_skills=("extra",), extra_front="disable-model-invocation: true\n",
+                                  project=()), [])
 
 
 if __name__ == "__main__":

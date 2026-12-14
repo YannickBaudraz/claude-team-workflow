@@ -124,3 +124,12 @@ Kind: file edit
 Changes: the tracker doc
 
 1. Unless the tracker doc already holds it, add the line on a report from the private vulnerability intake, the third line of setup step 7.
+
+## Workflow denials in project settings, and your own skills' denials
+
+Kind: file edit
+Changes: `.claude/settings.json`, `.claude/settings.local.json`, `.gitignore`
+
+1. Merge `templates/claude-settings.json` into the project's `.claude/settings.json` as setup step 6 does. Add each deny rule it lacks.
+2. When `~/.claude/team-workflow-local.md` has `deny` rows, write them into `.claude/settings.local.json` as setup step 6 does, and make sure git ignores that file.
+3. Once this pull request is merged, tell the user to run the workflow repo's `install.sh` again on each machine. It removes from the user settings six deny rules that the project settings now hold. If the user runs it before every active project merged this upgrade, Claude can load those six skills in the projects not upgraded yet.

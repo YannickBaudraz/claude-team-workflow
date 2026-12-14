@@ -5,7 +5,8 @@ For every skill row: the skill exists on disk (or is built in), its visibility
 matches its frontmatter and ~/.claude/settings.json (for a skill denied per
 project, the project settings template, and its frontmatter and the user settings
 leave it loadable elsewhere), no other row lists a denied skill as callable, every
-skill it calls can actually be called, and it says what it does. Every skill SKILL.md names is in
+skill it calls can actually be called, and it says what it does. Every skill Claude can load on its
+own has an answer: a row, or the user's own decision in ~/.claude/team-workflow-local.md. Every skill SKILL.md names is in
 the registry, the step contracts close (check-contracts.py), the upgrade entries are well formed and
 oldest first (upgrade.py --check), and the workflow page
 can still be built from SKILL.md and the registry. Exit code 1 when anything is wrong.
@@ -210,6 +211,89 @@ for command in sorted(named):
     if command.lstrip("/") not in table:
         problems.append(f"the router names {command}, which is missing from the registry")
 
+# Every skill Claude can load on its own on this machine has an answer: a registry row, used or
+# denied, or the user's own decision in LOCAL. The registry decides only for skills the workflow
+# installs or pins and for widely installed plugins; any other plugin is the user's own, so its
+# decision stays on the machine, outside this repo. Inside a workflow project an open skill is a
+# problem, since that project's sessions load it; elsewhere it is a note.
+LOCAL = f"{HOME}/.claude/team-workflow-local.md"
+notes = []
+
+
+def local_decisions():
+    """Skill -> deny or allow, from the user's table in LOCAL: | `skill` | deny or allow | why |."""
+    found = {}
+    for line in open(LOCAL, encoding="utf-8") if os.path.exists(LOCAL) else []:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 2 and cells[0].startswith("`") and cells[1] in ("deny", "allow"):
+            found[cells[0].strip("`")] = cells[1]
+    return found
+
+
+def loadable_skills():
+    """Each skill an enabled plugin or ~/.claude/skills gives this machine, as plugin:skill or a
+    bare name, with its SKILL.md."""
+    for plugin_id, entries in PLUGINS.items():
+        if ENABLED.get(plugin_id):
+            for path in glob.glob(f"{entries[0]['installPath']}/skills/**/SKILL.md", recursive=True):
+                yield f"{plugin_id.split('@')[0]}:{os.path.basename(os.path.dirname(path))}", path
+    for manifest in glob.glob(f"{HOME}/.claude/plugins/synced/*/manifest.json"):
+        for plugin in json.load(open(manifest)).get("plugins", []):
+            root = os.path.join(os.path.dirname(manifest), plugin["name"])
+            # enabledPlugins keys a synced plugin by the name in its own plugin.json, which can differ
+            # from its folder (vanta-mcp-plugin is vanta).
+            own = os.path.join(root, ".claude-plugin", "plugin.json")
+            name = json.load(open(own)).get("name", plugin["name"]) if os.path.exists(own) else plugin["name"]
+            if ENABLED.get(f"{name}@synced") is False:
+                continue
+            for path in glob.glob(f"{root}/skills/*/SKILL.md"):
+                yield f"{name}:{os.path.basename(os.path.dirname(path))}", path
+            if os.path.exists(f"{root}/SKILL.md"):
+                yield f"{name}:{name}", f"{root}/SKILL.md"
+    for path in glob.glob(f"{HOME}/.claude/skills/synced/*/*/SKILL.md"):
+        yield f"anthropic-skills:{os.path.basename(os.path.dirname(path))}", path
+    for path in glob.glob(f"{HOME}/.claude/skills/*/SKILL.md"):
+        name = os.path.basename(os.path.dirname(path))
+        if not os.path.realpath(path).startswith(REPO + os.sep):
+            yield name, path
+
+
+def workflow_project():
+    """The project in this folder when /project-setup set it up (its settings hold the merge rules), else None."""
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+    settings = os.path.join(top, ".claude", "settings.json") if top else ""
+    # The workflow's own repo, in any checkout, is not a project set up with it.
+    if not top or os.path.exists(os.path.join(top, "skills", "ask-team", "REGISTRY.md")) or not os.path.exists(settings):
+        return None
+    try:
+        return top if "Bash(gh pr merge *)" in json.load(open(settings)).get("permissions", {}).get("deny", []) else None
+    except (OSError, ValueError):
+        return None
+
+
+LOCAL_DECISIONS, PROJECT = local_decisions(), workflow_project()
+# A skill a row already answers for, by the file it resolves to: a plugin's copy of a registered
+# skill under another name still needs its own answer.
+answered = {os.path.realpath(path) for path in paths.values() if path}
+project_local = {}
+if PROJECT and os.path.exists(os.path.join(PROJECT, ".claude", "settings.local.json")):
+    project_local = set(json.load(open(os.path.join(PROJECT, ".claude", "settings.local.json")))
+                        .get("permissions", {}).get("deny", []))
+for key, path in sorted(set(loadable_skills())):
+    name = bare(key)
+    if key in table or os.path.realpath(path) in answered or command_only(path) or OVERRIDES.get(name, "on") != "on":
+        continue
+    if f"Skill({key})" in DENIED or f"Skill({name})" in DENIED:
+        continue
+    decision = LOCAL_DECISIONS.get(key)
+    if decision == "deny" and PROJECT and f"Skill({key})" not in project_local:
+        problems.append(f"{key}: denied in {LOCAL}, but this project's .claude/settings.local.json lacks "
+                        f"Skill({key}); run /project-setup upgrade")
+    elif decision is None:
+        message = (f"{key}: Claude can load it on its own, and neither the registry nor {LOCAL} decides it; "
+                   "add it there as deny or allow")
+        (problems if PROJECT else notes).append(message)
+
 contracts = subprocess.run([sys.executable, CONTRACTS], capture_output=True, text=True)
 problems += [line[len("PROBLEM "):] for line in contracts.stdout.splitlines() if line.startswith("PROBLEM ")]
 if contracts.returncode and not contracts.stdout.count("PROBLEM "):
@@ -270,7 +354,6 @@ if os.path.exists(GUARD) and (not os.path.exists(INSTALLED_GUARD)
 
 # The Claude Code version the workflow was last checked on. A difference is a note, not a problem:
 # Claude Code still updates itself.
-notes = []
 checked_version = os.path.join(REPO, "install", "claude-code-version.txt")
 if os.path.exists(checked_version):
     wanted = open(checked_version).read().strip()

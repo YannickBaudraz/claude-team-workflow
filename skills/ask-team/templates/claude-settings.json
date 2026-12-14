@@ -18,7 +18,14 @@
       "mcp__*branch_protection*",
       "mcp__*ruleset*",
       "Skill(mattpocock-skills:tdd)",
-      "Skill(mattpocock-skills:code-review)"
+      "Skill(mattpocock-skills:code-review)",
+      "Skill(engineering:architecture)",
+      "Skill(engineering:code-review)",
+      "Skill(engineering:debug)",
+      "Skill(engineering:testing-strategy)",
+      "Skill(anthropic-skills:frontend-design)",
+      "Skill(productivity:memory-management)",
+      "Skill(mattpocock-skills:git-guardrails-claude-code)"
     ]
   },
   "hooks": {

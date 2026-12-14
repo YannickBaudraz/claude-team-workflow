@@ -16,7 +16,7 @@ A skill may only **call** an `auto` or `built-in` skill: Claude Code refuses a c
 
 **Does** says what the skill does, in one line; the workflow page shows it.
 
-**Used at** starts with the step number when the skill belongs to a step; otherwise it says `entry point`, `way in` or `any time`, or when the skill is used outside the flow. The workflow page groups skills by it.
+**Used at** starts with the step number when the skill belongs to a step; otherwise it says `entry point`, `way in` or `any time`, or when the skill is used outside the flow. The workflow page groups skills by it, and leaves out a row that says only `outside the flow`.
 
 **Arguments** are appended to the command when the router prints it, so the skill follows this workflow's conventions instead of its own defaults. The project map is the per-project document that says which tools the project uses and where each kind of document lives; the tracker doc is `docs/agents/issue-tracker.md`.
 
@@ -70,6 +70,9 @@ A skill may only **call** an `auto` or `built-in` skill: Claude Code refuses a c
 | `research` | `mattpocock/skills` | auto | any time |  | Write the notes where the project map puts research. | A cited write-up from primary sources, saved in the repo. |
 | `wizard` | `mattpocock/skills` | auto | any time |  |  | Generates an interactive script that walks you through steps only you can take, such as credentials or a dashboard. |
 | `/handoff` | `mattpocock/skills` | typed | any time, moving work elsewhere |  |  | Writes a handoff document so another agent or person can pick up the work. |
+| `migrate-to-shoehorn` | `mattpocock/skills` | auto | outside the flow |  |  | Moves TypeScript test files from `as` type assertions to @total-typescript/shoehorn. |
+| `scaffold-exercises` | `mattpocock/skills` | auto | outside the flow |  |  | Creates course exercise folders with problem, solution and explainer parts. |
+| `setup-pre-commit` | `mattpocock/skills` | auto | outside the flow |  |  | Sets up Husky pre-commit hooks with lint-staged, type checking and tests. |
 | `/suggest-title` | `YannickBaudraz/claude-team-workflow` | typed | any time, naming a session |  |  | Proposes a name for the current session that you will recognise in /resume, distinct from the project's other session names, with the /rename line to paste. |
 
 ## Step triggers and measures
@@ -88,14 +91,17 @@ Each one overlaps something the workflow already covers with different rules: an
 
 **Denied in** says where its deny rule is written. `user settings`: in `install/settings-fragment.json`, which `install.sh` merges into `~/.claude/settings.json`, so the skill is blocked on the whole machine. `project settings`: in `templates/claude-settings.json`, which `/project-setup` writes into each workflow project's `.claude/settings.json`, so the denial is written per project and the skill still loads in work outside workflow projects. A deny rule blocks the skill a call resolves to, whatever name the call uses: `Skill(mattpocock-skills:tdd)` also blocks a call to the bare `tdd`, while `Skill(mattpocock-skills:code-review)` leaves Claude Code's own `/code-review` alone. So no other row may list a denied skill as callable, and a skill denied in project settings must still load everywhere else. The check reports both, for deny rules that name a row of this registry.
 
+**Every skill has an answer.** Each skill that Claude can load on its own on a machine needs one: a row of this registry, used or denied, or the user's own decision. The registry decides only for the skills `install.sh` installs, so a pull request that adds one to the install adds its row too. Any other plugin or skill on a machine, one the user installed or one synced from their Claude account, is that user's own. Its decision goes in `~/.claude/team-workflow-local.md`, outside this repo, as a table row: the skill's name in backticks, `deny` or `allow`, and a reason. A `deny` row keeps the skill out of workflow projects: `/project-setup` writes its rule into the project's `.claude/settings.local.json`, which git ignores, so it stays on that machine. An `allow` row lets it load. The check names each skill with no answer: as a note outside a workflow project, and as a problem inside one, whose sessions load it.
+
 | Command | Source | Visibility | Denied in | Duplicates |
 |---|---|---|---|---|
-| `engineering:architecture` | `anthropics/knowledge-work-plugins` | denied | user settings | domain-modeling (ADRs) |
-| `engineering:code-review` | `anthropics/knowledge-work-plugins` | denied | user settings | /code-review-and-quality |
-| `engineering:debug` | `anthropics/knowledge-work-plugins` | denied | user settings | diagnosing-bugs |
-| `engineering:testing-strategy` | `anthropics/knowledge-work-plugins` | denied | user settings | test-driven-development |
-| `anthropic-skills:frontend-design` | `anthropics/skills` | denied | user settings | /ui-design and the product's visual direction |
-| `productivity:memory-management` | `anthropics/knowledge-work-plugins` | denied | user settings | Claude Code's own memory |
+| `engineering:architecture` | `anthropics/knowledge-work-plugins` | denied | project settings | domain-modeling (ADRs) |
+| `engineering:code-review` | `anthropics/knowledge-work-plugins` | denied | project settings | /code-review-and-quality |
+| `engineering:debug` | `anthropics/knowledge-work-plugins` | denied | project settings | diagnosing-bugs |
+| `engineering:testing-strategy` | `anthropics/knowledge-work-plugins` | denied | project settings | test-driven-development |
+| `anthropic-skills:frontend-design` | `anthropics/skills` | denied | project settings | /ui-design and the product's visual direction |
+| `productivity:memory-management` | `anthropics/knowledge-work-plugins` | denied | project settings | Claude Code's own memory |
 | `mattpocock-skills:pr` | `mattpocock/skills` | denied | user settings | write-pr-description |
 | `mattpocock-skills:tdd` | `mattpocock/skills` | denied | project settings | test-driven-development: the red-green-refactor loop /build-ticket runs for each acceptance criterion. Its own rules differ: no refactoring inside the loop, tests only at agreed seams |
 | `mattpocock-skills:code-review` | `mattpocock/skills` | denied | project settings | /acceptance-review and /code-review-and-quality, the review chain's checks against the ticket and the coding standards |
+| `mattpocock-skills:git-guardrails-claude-code` | `mattpocock/skills` | denied | project settings | the merge guard: its own hook blocks other git commands, and a second hook beside the guard's makes a refusal hard to trace |
