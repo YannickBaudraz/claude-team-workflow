@@ -49,9 +49,13 @@ install -m 0755 "$REPO/skills/ask-team/hooks/merge-guard.py" "$HOME/.claude/hook
 echo "  merge guard copied to ~/.claude/hooks/merge-guard.py"
 [ -f "$SETTINGS" ] || echo '{}' > "$SETTINGS"
 merged="$(mktemp)"
-jq -s '.[0] as $current | .[1] as $fragment
+# Deny rules an earlier fragment added and the project settings template now holds: the skill is
+# denied in workflow projects only, so the machine-wide copy goes. Only these leave the user settings.
+retired='["Skill(engineering:architecture)", "Skill(engineering:code-review)", "Skill(engineering:debug)",
+  "Skill(engineering:testing-strategy)", "Skill(anthropic-skills:frontend-design)", "Skill(productivity:memory-management)"]'
+jq -s --argjson retired "$retired" '.[0] as $current | .[1] as $fragment
   | ($current * $fragment)
-  | .permissions.deny = (($current.permissions.deny // []) + (($fragment.permissions.deny // []) - ($current.permissions.deny // [])))
+  | .permissions.deny = ((($current.permissions.deny // []) - $retired) + (($fragment.permissions.deny // []) - ($current.permissions.deny // [])))
   | .extraKnownMarketplaces = (($current.extraKnownMarketplaces // {}) + ($fragment.extraKnownMarketplaces // {}))
   | ([($fragment.hooks.PreToolUse // [])[].hooks[].command]) as $ours
   | .hooks.PreToolUse = ([($current.hooks.PreToolUse // [])[]

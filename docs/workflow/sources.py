@@ -135,6 +135,9 @@ def read_registry(path, steps):
     for row in workflow[0]:
         name, used, does = row['command'].strip('`'), row.get('used at', ''), row.get('does', '')
         need(does, f'REGISTRY.md: {name} has no Does')
+        if used == 'outside the flow':
+            # Registered only so the check knows it is wanted: the page is about the flow.
+            continue
         key, tag = flow.used_at(row)
         if key is not None:
             need(key in steps, f'REGISTRY.md: {name} is used at step {key}, which the router does not have')
