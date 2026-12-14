@@ -167,7 +167,8 @@ class EverySkillHasAnAnswer(unittest.TestCase):
         self.assertEqual(problems(extra_skills=("extra",), local=local, project=("Skill(pl:extra)",)), [])
         self.assertEqual(self.undecided(local=local, project=()),
                          ["pl:extra: denied in ~/.claude/team-workflow-local.md, but this project's "
-                          ".claude/settings.local.json lacks Skill(pl:extra); run /project-setup upgrade"])
+                          ".claude/settings.local.json lacks it; add \"Skill(pl:extra)\" to the "
+                          "permissions.deny list of that file"])
 
     def test_a_command_only_skill_needs_no_answer(self):
         self.assertEqual(problems(extra_skills=("extra",), extra_front="disable-model-invocation: true\n",
