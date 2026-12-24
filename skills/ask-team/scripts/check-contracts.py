@@ -31,7 +31,7 @@ REGISTRY = os.path.join(SKILLS, "ask-team", "REGISTRY.md")
 MAP = os.path.join(SKILLS, "ask-team", "templates", "project-map.md")
 # The files of this repo's workflow skills whose commands must be in the registry.
 WORKFLOW_FILES = ["ask-team/SKILL.md", "ask-team/ROUTER.md", "ask-team/FLOW.md", "build-ticket/SKILL.md",
-                  "change-request/SKILL.md", "epic-retro/SKILL.md", "project-setup/SKILL.md"]
+                  "change-request/SKILL.md", "design-qa/SKILL.md", "epic-retro/SKILL.md", "project-setup/SKILL.md"]
 # A sentence that hands a skill an output to make: "Save where the map puts the PRD".
 MAKING = re.compile(r"\b(creat|writ|sav|publish|post|mark|record|open)\w*", re.I)
 

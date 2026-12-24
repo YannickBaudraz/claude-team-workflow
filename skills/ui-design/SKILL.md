@@ -107,6 +107,6 @@ When the product has no visual direction yet, also write its **visual direction*
 
 When the user approves, end each document with the line `Approved by <their name> on <date>`. For a client project whose contract has the client approve the interface design or the visual direction, write that line only once the client's decision is recorded in writing, through the documentation tool's approval feature or an email or ticket kept as evidence, and link it beside the line. In a public repo, name the client's approver by role only, and link where the map's Client section keeps the client's details, without quoting the evidence.
 
-The build at step 11 follows the interface design. At step 12, `REVIEWER.md` reviews the built screens the same way.
+The build at step 11 reads the screens and states each ticket names, and compares its screenshots with the interface design. At step 12, `/design-qa` reviews the built screens with `REVIEWER.md`, the same way.
 
 **Done when** the interface design, and the visual direction when the product had none, are written with their approval lines and the prototype pointer, and the main branch holds neither the variants nor the switcher.

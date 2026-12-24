@@ -133,3 +133,17 @@ Changes: `.claude/settings.json`, `.claude/settings.local.json`, `.gitignore`
 1. Merge `templates/claude-settings.json` into the project's `.claude/settings.json` as setup step 6 does. Add each deny rule it lacks.
 2. When `~/.claude/team-workflow-local.md` has `deny` rows, write them into `.claude/settings.local.json` as setup step 6 does, and make sure git ignores that file.
 3. Once this pull request is merged, tell the user to run the workflow repo's `install.sh` again on each machine. It removes from the user settings six deny rules that the project settings now hold. If the user runs it before every active project merged this upgrade, Claude can load those six skills in the projects not upgraded yet.
+
+## Design QA in the definition of done
+
+Kind: file edit
+Changes: the definition of done
+
+1. Unless the definition of done already has a line on matching the interface design, add the design line from `templates/definition-of-done.md`, before the glossary line.
+
+## Screens and states on tickets
+
+Kind: file edit
+Changes: the tracker doc
+
+1. Only for a project whose map gives interface designs a home: unless the tracker doc already gives a date for the Screens and states line, add this line, with today's date: `Tickets opened before <yyyy-mm-dd> have no Screens and states line: /build-ticket and /design-qa take their screens from the story and the PRD.`

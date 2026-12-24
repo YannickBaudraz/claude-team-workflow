@@ -14,6 +14,7 @@ The whole workflow on one page: https://yannickbaudraz.github.io/claude-team-wor
 | `skills/project-setup/` | Records a project's facts, decides its tools and where each kind of document lives, writes the project map, places the conventions; with `upgrade`, brings a project set up earlier up to date |
 | `skills/change-request/` | The way in for a feature, improvement or bug fix in an existing project: diagnose or grill it, size it, write it as one issue |
 | `skills/build-ticket/` | One ticket: branch, test-first build, pull request |
+| `skills/design-qa/` | Design QA at review: a fresh-eyes check of the screens a pull request changes, against the interface design |
 | `skills/epic-retro/` | Retrospective of a finished epic from the evidence it left |
 | `skills/pr-screenshots/` | Before and after screenshots of a visible change, attached to the pull request body with gh |
 | `skills/suggest-title/` | A name for the current session you will recognise in /resume, with the /rename line to paste |
