@@ -287,8 +287,9 @@ for key, path in sorted(set(loadable_skills())):
         continue
     decision = LOCAL_DECISIONS.get(key)
     if decision == "deny" and PROJECT and f"Skill({key})" not in project_local:
-        problems.append(f"{key}: denied in {LOCAL}, but this project's .claude/settings.local.json lacks "
-                        f"Skill({key}); run /project-setup upgrade")
+        # An upgrade applies its entries once, so it cannot bring a row added later: the user adds the rule.
+        problems.append(f"{key}: denied in {LOCAL}, but this project's .claude/settings.local.json lacks it; "
+                        f"add \"Skill({key})\" to the permissions.deny list of that file")
     elif decision is None:
         message = (f"{key}: Claude can load it on its own, and neither the registry nor {LOCAL} decides it; "
                    "add it there as deny or allow")
