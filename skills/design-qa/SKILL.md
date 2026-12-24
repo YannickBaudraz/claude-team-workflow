@@ -15,7 +15,8 @@ It judges the built screens the way `/ui-design` judged its variants, with the s
 
 - Read the project map (the repo's `CLAUDE.md` or `AGENTS.md` points to it), the pull request, and the ticket it links. If the acceptance review sent the ticket back, stop: the chain waits for the rework.
 - Read the ticket's `Screens and states:` line. These are the states to judge.
-- A ticket opened before the date the tracker doc gives for that line can lack it. In that case, take the states from the diff and from the before-and-after pairs in the pull request's body, and list them to the user.
+- A ticket opened before the date the tracker doc gives for that line can lack it. In that case, take the states from its story and the PRD, and list them to the user.
+- If the ticket's epic has no interface design, or the ticket has no epic, the ticket has no such line. In that case, take the states from the diff and from the before-and-after pairs in the pull request's body, and list them to the user.
 - Find the rules the screens are judged against, and note where each one comes from:
   - The epic's interface design, where the project map puts interface designs. It gives each named screen's job, the taste rules with their tests, and the approved direction.
   - If the epic has no interface design for those screens, the product's visual direction gives the taste rules with their tests. Without a visual direction, there are no taste rules. Each screen's job then comes from the ticket.
