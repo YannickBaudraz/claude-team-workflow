@@ -8,7 +8,11 @@ The domain terms this repo's code uses, one entry per term. It starts empty and 
 
 **High security class**: The deepest of the three security classes, for a project or change that touches auth, payments, exposed user data, a public API or a migration of personal data, or that holds sensitive data, money or credentials. Among other things, it adds a full threat model, a security lens on the feasibility critique and a scan before an irreversible release.
 
+**Incident item**: The tracker item of one production incident, titled `Incident: <symptom>`. It is the incident's log, and its fixed lines say whether a postmortem trigger fired, when the incident was resolved, and where the postmortem is. The incident's fix has its own issue.
+
 **Missed class**: A change whose risk class was set too low when it was sized, so that a check in the review chain later had to raise it. Each retro adds the narrowest path that covers such a change to CI's risky paths.
+
+**Postmortem trigger**: A condition, set before any incident, that makes a postmortem due. The workflow's postmortem template lists them, and a project's copy can add to them.
 
 **Project facts**: The dated table in a project's map that records what differs between projects and decides which steps run: interface, deploy target, users, model-driven features, kind, exposure and data. Setup fills it, each epic retro confirms it again, and a step that depends on a fact names its fallback.
 

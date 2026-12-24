@@ -147,3 +147,11 @@ Kind: file edit
 Changes: the tracker doc
 
 1. Only for a project whose map gives interface designs a home: unless the tracker doc already gives a date for the Screens and states line, add this line, with today's date: `Tickets opened before <yyyy-mm-dd> have no Screens and states line: /build-ticket and /design-qa take their screens from the story and the PRD.`
+
+## The postmortem template and its home
+
+Kind: file edit
+Changes: the project map, the postmortem template
+
+1. Unless the map already has a Postmortems row, add it from `templates/project-map.md`, and ask the user to confirm the place, as setup step 3 does.
+2. Unless the place that row names already holds one, copy `templates/postmortem.md` there as `TEMPLATE.md`, and read its triggers with the user as setup step 5 does.
