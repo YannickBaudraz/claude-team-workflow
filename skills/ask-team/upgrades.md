@@ -155,3 +155,10 @@ Changes: the project map, the postmortem template
 
 1. Unless the map already has a Postmortems row, add it from `templates/project-map.md`, and ask the user to confirm the place, as setup step 3 does.
 2. Unless the place that row names already holds one, copy `templates/postmortem.md` there as `TEMPLATE.md`, and read its triggers with the user as setup step 5 does.
+
+## The test guards on pull_request
+
+Kind: file edit
+Changes: the CI file that runs the test guards
+
+1. Only for a project on GitHub whose CI file runs `test-guards.py` on `pull_request_target`: change that event to `pull_request`, with the same types, and make the job's checkout take the base branch, with `ref: ${{ github.event.pull_request.base.ref }}`, as the workflow repo's `.github/workflows/test-guards.yml` does. GitHub blocks the old event on public repositories by default, so the check never starts there. If the file runs other jobs on `pull_request_target`, move only the test guards' job, into a file of its own.

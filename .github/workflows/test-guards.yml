@@ -2,13 +2,16 @@
 # or to this file, and fails until the PR's description gives each one a one-line reason. It runs
 # again when the description is edited, so adding a reason clears it without a new push.
 #
-# pull_request_target runs this file and the guards' files as they are on the base branch, so a
-# pull request cannot change the check that reads it. The job only reads the pull request's
-# commits with git: it never checks them out, runs, installs or builds anything from them.
+# The job checks out the base branch, so it runs the guards' files as they are there, never the pull
+# request's copy. It only reads the pull request's commits with git: it never checks them out, runs,
+# installs or builds anything from them. This file is the exception: on pull_request, GitHub runs it
+# as the pull request leaves it, so read any change to it at the merge. pull_request_target would run
+# the base branch's, but GitHub blocks that event on public repositories by default. GitHub starts no
+# run while the pull request has a merge conflict.
 name: Test guards
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, edited]
 
 permissions:
@@ -22,8 +25,10 @@ jobs:
   guards:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out the base branch
+        uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.base.ref }}
           fetch-depth: 0
       - name: Fetch the pull request's commits without checking them out
         env:
