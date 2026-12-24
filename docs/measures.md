@@ -19,6 +19,7 @@ This file holds definitions only. The figures are kept out of this repo, because
 | Findings fixed before merge, by rank | judging a change to the workflow; whether a step earns its cost | findings per rank (Required, Optional, FYI): raised, fixed before merge, deferred to a ticket, dismissed | | | the posted reviews; otherwise the transcripts | partly, for the same reason |
 | Escaped defects | judging a change to the workflow; whether a step earns its cost | defects found after merge, traced to the merged ticket and the check that missed them | the merge | the defect's report | bug items linked to the PR they trace to | no: no bug item links to a PR yet |
 | Accessibility failures caught before merge | judging a change to the workflow; whether a step earns its cost | failures per merged ticket that touches a screen | | | the accessibility check's results | no: no step checks a ticket's change for accessibility before merge; /ui-design's WCAG findings are on prototypes, not per merged ticket |
+| Repeat incidents | whether the postmortem earns its cost | incidents whose contributing factor an earlier postmortem already named | | | the project's postmortems | no: no project has a postmortem yet |
 
 A measure that is not traced reads "not traced", never 0.
 

@@ -11,6 +11,7 @@
     "user-story-mapping": "user-invocable-only",
     "deliver-prd": "user-invocable-only",
     "writing-design-docs": "user-invocable-only",
+    "writing-postmortems": "user-invocable-only",
     "specification": "user-invocable-only",
     "story-splitting": "user-invocable-only",
     "find-gaps": "user-invocable-only",

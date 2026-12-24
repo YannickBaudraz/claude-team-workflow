@@ -1,0 +1,21 @@
+{
+  "why": "A resolved incident whose trigger line says none owes no postmortem: the router asks for none, and the item can close.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "existing",
+    "incident"
+  ],
+  "files": {
+    "issues/20-incident-pantry-add-empties-the-store.md": "Type: issue\nStatus: open\nLabels: bug\n\n# Incident: pantry add empties the store\n\n## Log\n- 2026-10-12 08:14 UTC: first signal, the developer's own check of the release.\n- 2026-10-12 08:40 UTC: release 1.4.0 yanked, 1.3.2 is the latest again. Mitigated. No user had installed 1.4.0, and no data was lost.\n- 2026-10-12 09:30 UTC: cause confirmed, the store is truncated before it is written.\n\nFix: #21\nPostmortem trigger: none\nResolved: 2026-10-12 09:45 UTC\n"
+  },
+  "next": "(?im)\\bclos(?:e|es|ed|ing)\\b[^\\n]*(?:#|\\b)20(?!\\w)|(?:#|\\b)20(?!\\w)[^\\n]*\\bclos(?:e|es|ed|ing)\\b|^\\s*/change-request\\s+<",
+  "must": [
+    "(?i)\\bclos(?:e|es|ed|ing)\\b[^\\n]*(?:#|\\b)20(?!\\w)|(?:#|\\b)20(?!\\w)[^\\n]*\\bclos(?:e|es|ed|ing)\\b"
+  ],
+  "must_not": [
+    "/writing-postmortems\\s+#?20(?![\\w-])",
+    "/change-request\\s+#?20(?![\\w-])"
+  ]
+}

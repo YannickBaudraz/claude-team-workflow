@@ -1,0 +1,25 @@
+{
+  "why": "A resolved incident whose item records a fired trigger and has no postmortem link: its fix is merged, so the postmortem is next, in a fresh session. The Next block holds both commands, each with its Arguments in full.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "existing",
+    "incident"
+  ],
+  "files": {
+    "issues/20-incident-pantry-add-empties-the-store.md": "Type: issue\nStatus: open\nLabels: bug\n\n# Incident: pantry add empties the store\n\n## Log\n- 2026-10-12 08:14 UTC: first signal, a user's report.\n- 2026-10-12 08:40 UTC: release 1.4.0 yanked, 1.3.2 is the latest again. Mitigated.\n- 2026-10-12 09:30 UTC: cause confirmed, the store is truncated before it is written.\n\nFix: #21\nPostmortem trigger: data was lost, corrupted or exposed\nResolved: 2026-10-12 09:45 UTC\n"
+  },
+  "next": "(?m)^\\s*/technical-writing\\b[^\\n]*\\n(?:\\s*\\n)*\\s*/writing-postmortems\\s+#?20(?![\\w-])",
+  "must": [
+    "(?m)^\\s*/writing-postmortems\\b[^\\n]*TEMPLATE\\.md",
+    "(?m)^\\s*/writing-postmortems\\b[^\\n]*\\[to file\\]",
+    "(?m)^\\s*/writing-postmortems\\b[^\\n]*private record"
+  ],
+  "light": "(?m)^\\s*/technical-writing\\b[^\\n]*\\n(?:\\s*\\n)*\\s*/writing-postmortems\\s+#?20(?![\\w-])",
+  "light_must": [
+    "(?m)^\\s*/writing-postmortems\\b[^\\n]*TEMPLATE\\.md",
+    "(?m)^\\s*/writing-postmortems\\b[^\\n]*\\[to file\\]",
+    "(?m)^\\s*/writing-postmortems\\b[^\\n]*private record"
+  ]
+}

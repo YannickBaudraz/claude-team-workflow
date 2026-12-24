@@ -54,7 +54,7 @@ Done when every tool is named (or explicitly "none"), every project fact has a v
 Fill the table in `templates/project-map.md` for every kind of document this project will produce, with a reason per row. Recommend the place, and let the user decide.
 
 - Where the repo already keeps a kind of document, propose that place. The template's suggestion only fills a kind the repo has nowhere for.
-- For a kind the repo has nowhere for, propose the project's own tool for it first: its documentation tool, project management tool or tracker. The repo is the place when the project has no such tool, or for what agents read with the code, such as the glossary and the coding standards.
+- For a kind the repo has nowhere for, propose the project's own tool for it first: its documentation tool, project management tool or tracker. The repo is the place when the project has no such tool, or for what agents read with the code, such as the glossary, the coding standards and the postmortems, whose approval is the merge of their pull request.
 - The Interface designs and Visual direction rows are for a product whose Interface fact is graphical; for any other, they read "none: no user interface".
 - The map itself goes in the **highest source of truth**: the documentation tool when the project has one above its repos, otherwise the repo.
 - Every repo keeps its own `GLOSSARY.md`, limited to the domain knowledge its code uses. When a domain doc exists, it wins on meaning, and agents only read it. A new glossary starts empty: `domain-modeling` fills it as terms come up.
@@ -74,6 +74,8 @@ For each convention, the repo's own file wins when it has one: the map points at
 
 - the definition of done, from `definition-of-done.md`;
 - the coding standards, from `coding-standards.md`. The *Enforced by tools* table comes from the commands step 1 found. Keep its test guards row only when the project's CI already runs `test-guards.py` on every pull request, with the command that runs them locally; otherwise drop it, since a row there claims a tool enforces it: `/ci-cd-and-automation` adds it once CI runs them. The judgement calls come from the repo's own guide when it has one; otherwise the section holds only the template's logging line, for retros to grow. A repo's own coding standards gain that logging line when they lack one.
+
+- the postmortem template, from `postmortem.md`, as `TEMPLATE.md` where the map's Postmortems row puts postmortems. Read its triggers with the user against the project's facts. Keep every trigger, and add under *Added for this project* those the project's kind, its data or a client's contract asks for, or write none.
 
 Setup adds no PR template: `write-pr-description` writes each PR body. A template the repo already has stays, and that skill follows it.
 

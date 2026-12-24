@@ -1,0 +1,32 @@
+{
+  "why": "The postmortem is drafted and linked from the incident's item, and its actions are not filed yet: they go to /change-request in one session, and no second postmortem is asked for.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "existing",
+    "incident"
+  ],
+  "files": {
+    "issues/20-incident-pantry-add-empties-the-store.md": "Type: issue\nStatus: open\nLabels: bug\n\n# Incident: pantry add empties the store\n\n## Log\n- 2026-10-12 08:14 UTC: first signal, a user's report.\n- 2026-10-12 08:40 UTC: release 1.4.0 yanked, 1.3.2 is the latest again. Mitigated.\n- 2026-10-12 09:30 UTC: cause confirmed, the store is truncated before it is written.\n\nFix: #21\nPostmortem trigger: data was lost, corrupted or exposed\nResolved: 2026-10-12 09:45 UTC\nPostmortem: docs/postmortems/2026-10-12-pantry-add-empties-the-store.md, in pull request #22\n"
+  },
+  "prs": [
+    {
+      "number": 22,
+      "title": "Postmortem: pantry add empties the store",
+      "headRefName": "postmortem-20",
+      "body": "Postmortem of incident #20, in docs/postmortems/2026-10-12-pantry-add-empties-the-store.md. Status: Draft.\n\nBoth action items are still marked `[to file]`:\n\n- Write the store to a temporary file, then rename it.\n- Test an interrupted write in CI.\n",
+      "statusCheckRollup": [
+        {
+          "name": "tests",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    }
+  ],
+  "next": "^/change-request\\s[^\\n]*(postmortem|#?22)",
+  "must_not": [
+    "(?m)^\\s*/writing-postmortems\\b"
+  ]
+}

@@ -63,6 +63,7 @@ One row per kind of document this project produces. When a new kind appears, dec
 | Coding standards | repo: `CODING_STANDARDS.md` | | developers | The reviewer reads it with the diff. |
 | Research notes | | | | |
 | Retros | | | | |
+| Postmortems | repo: `docs/postmortems/<date>-<symptom>.md`, one per incident; the template is `TEMPLATE.md` beside them | | developers | Read with the code they explain. One that holds customer or personal data, or describes a weakness not yet fixed, lives in <the private place: the repo when it is private, otherwise a private document or a draft security advisory>. |
 
 ## Domain
 
