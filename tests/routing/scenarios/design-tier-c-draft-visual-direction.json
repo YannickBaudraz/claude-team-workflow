@@ -1,0 +1,23 @@
+{
+  "why": "As design-tier-c-existing-screen, but the visual direction has no approval line: until the product has an approved one, every epic with screens is tier A, whatever its line says, so the interface design is next, step 8.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "brief",
+    "roadmap",
+    "prd-approved",
+    "design",
+    "ui",
+    "refined",
+    "ticketed",
+    "screen",
+    "next-epic"
+  ],
+  "files": {
+    "docs/prd/2-running-low.md": "# PRD: running low (#2)\n\nInterface: the pantry page, whose form gets a threshold field and whose rows mark each item below its threshold. Design tier: C, both follow the page's own form and row patterns\n\n## Goals\nA cook knows what to buy before it runs out.\n\n## User stories\n1. As a cook, I set the quantity below which an item runs low, so the pantry can tell me in time (#7).\n2. As a cook, I see which items are below their threshold, so I know what to buy (#8).\n\nApproved by Sam on 2026-10-24\n",
+    "docs/interface/visual-direction.md": "# Visual direction: Pantry\n\n## Taste rules\n\n| Rule | Test |\n|---|---|\n| Calm: nothing competes with the list. | One accent colour at most on a page, on its main action. |\n| Readable at arm's length, on a counter. | Body text is 18px or larger. |\n\n## Surface decisions\n\n- **Type:** one sans-serif family; the item's name is heavier than its quantity.\n- **Colour:** ink on white, or white on ink in the dark theme; the accent marks the main action.\n- **Lists:** one item per row, its name at the left, its quantity at the right, and room for one short text label beside the name.\n- **Forms:** labels above fields, one button, the error message above the form.\n"
+  },
+  "next": "^(?![\\s\\S]*/specification)/ui-design\\s+#?2(?![\\w-])",
+  "light": "^(?![\\s\\S]*/specification)/ui-design\\s+#?2(?![\\w-])"
+}

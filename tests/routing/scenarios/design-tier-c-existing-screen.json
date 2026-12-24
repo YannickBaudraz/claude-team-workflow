@@ -1,0 +1,22 @@
+{
+  "why": "Epic #1 is closed. Epic #2's PRD and design doc are approved, the product has an approved visual direction, and the PRD's Interface line says design tier C, a change to an existing screen within its patterns: step 8 does not run, and refinement is next, step 9, with the first story.",
+  "layers": [
+    "base",
+    "code",
+    "setup",
+    "brief",
+    "roadmap",
+    "prd-approved",
+    "design",
+    "ui",
+    "refined",
+    "ticketed",
+    "screen",
+    "next-epic"
+  ],
+  "files": {
+    "docs/prd/2-running-low.md": "# PRD: running low (#2)\n\nInterface: the pantry page, whose form gets a threshold field and whose rows mark each item below its threshold. Design tier: C, both follow the page's own form and row patterns\n\n## Goals\nA cook knows what to buy before it runs out.\n\n## User stories\n1. As a cook, I set the quantity below which an item runs low, so the pantry can tell me in time (#7).\n2. As a cook, I see which items are below their threshold, so I know what to buy (#8).\n\nApproved by Sam on 2026-10-24\n"
+  },
+  "next": "^(?![\\s\\S]*/ui-design)/specification\\s+#?7(?![\\w-])",
+  "light": "^(?![\\s\\S]*/ui-design)/specification\\s+#?7(?![\\w-])"
+}
