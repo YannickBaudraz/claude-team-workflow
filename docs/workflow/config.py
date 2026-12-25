@@ -37,7 +37,7 @@ STEP_SUMMARIES = {
     5: 'A workshop with you maps what users do, step by step, and the stories under each step.',
     6: "The epic's requirements are written down: what to build, why, how success is measured, and the outcome of each story.",
     7: "The epic's technical design is written up and its decisions recorded; a prototype answers what only running code can.",
-    8: 'The screens are designed in the real app: three directions merged with you for a new product or surface, one confirmed with you when existing patterns are enough.',
+    8: 'The screens are designed in the real app: for a new product or surface, you choose a layout, then a look, from images; when existing patterns are enough, you confirm one design.',
     9: 'Each story is questioned one point at a time, split when it is too big, then checked for gaps.',
     10: 'The work is cut into thin tickets, each one built and merged on its own.',
     11: 'One ticket is built test-first on its own branch, by Claude alone or pairing with you.',

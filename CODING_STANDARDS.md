@@ -12,6 +12,7 @@ The rules a reviewer checks a diff against. They hold judgement calls only: anyt
 | The merge guard refuses and allows the commands in its table | unittest | `python3 -m unittest discover -v tests/merge-guard` |
 | Every test a pull request deletes or newly skips has a one-line reason in its description | test guards, in CI on every PR | `python3 skills/ask-team/scripts/test-guards.py --base origin/main` |
 | The touches counter, the shared parser, the registry check's deny rules, the upgrade script, the end-to-end harness and the test guards' cases | unittest | `python3 -m unittest discover tests/measures`, `tests/flow`, `tests/end-to-end`, `tests/test-guards` |
+| The check of the designs `/ui-design` shows, and the bar it adds to them | unittest, in headless Chrome | `python3 -m unittest discover tests/comparison` |
 | Routing answers for the scenarios a change touches | tests/routing | `python3 tests/routing/run.py <scenarios> --runs 3 --model claude-opus-5-5 --effort medium` |
 
 ## Judgement calls
