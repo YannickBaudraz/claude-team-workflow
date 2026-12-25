@@ -1,4 +1,5 @@
-// The floating bar at the bottom centre of a design: previous, its name, next, and the side-by-side page.
+// The floating bar at the bottom centre of a design: previous, its name, next, and the page that shows all.
+// With several designs it moves between them, on the same screen. With one, it moves between its screens.
 // serve.py adds it to every design's page; it reads designs.json at the root of the served folder.
 // It stays out of screenshots: hidden in a frame, with ?bare=1, and on a file:// page.
 (async () => {
@@ -6,12 +7,15 @@
   const root = document.currentScript.src, at = (path) => new URL(path, root).href
   const { designs = [] } = await (await fetch(at('designs.json'), { cache: 'no-store' })).json()
   const here = location.origin + location.pathname + location.search
-  const same = (url) => at(url) === here || new URL(at(url)).pathname === location.pathname && !new URL(at(url)).search
-  const design = designs.findIndex((d) => d.screens.some((s) => same(s.url)))
-  if (design < 0) return
-  const screen = designs[design].screens.findIndex((s) => same(s.url))
-  // The same screen of the design beside this one, wrapping around.
-  const go = (step) => { const next = designs[(design + step + designs.length) % designs.length]; location.href = at((next.screens[screen] ?? next.screens[0]).url) }
+  const all = designs.flatMap((d, design) => d.screens.map((s, screen) => ({ design, screen, url: at(s.url) })))
+  // This address exactly, or the page whatever its query: a click can add one.
+  const found = all.find((p) => p.url === here) ?? all.find((p) => new URL(p.url).pathname === location.pathname)
+  if (!found) return
+  const { design, screen } = found, alone = designs.length === 1, stops = alone ? designs[0].screens : designs
+  const go = (step) => {
+    const next = stops[((alone ? screen : design) + step + stops.length) % stops.length]
+    location.href = at(alone ? next.url : (next.screens[screen] ?? next.screens[0]).url)
+  }
 
   const host = document.createElement('div')
   host.attachShadow({ mode: 'open' }).innerHTML = `<style>
@@ -22,8 +26,9 @@
     span { overflow: hidden; text-overflow: ellipsis; } </style>
     <div role="group" aria-label="Designs"><button aria-label="Previous design">←</button><span></span><button aria-label="Next design">→</button><a>Side by side</a></div>`
   const bar = host.shadowRoot, [previous, next] = bar.querySelectorAll('button')
-  bar.querySelector('span').textContent = designs[design].name
+  bar.querySelector('span').textContent = stops[alone ? screen : design].name
   bar.querySelector('a').href = at('compare.html')
+  if (alone) bar.querySelector('a').textContent = 'All screens'
   previous.onclick = () => go(-1); next.onclick = () => go(1)
   addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable], [role=menu], [role=radiogroup], [role=tablist], dialog')) return

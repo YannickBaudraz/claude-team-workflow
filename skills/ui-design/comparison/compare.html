@@ -68,6 +68,8 @@ function copy(i, screen, phone) {
   return box
 }
 function compare() {
+  if (designs.length === 1) return [el('p', { textContent: data.intro ?? '' }), el('div', { className: 'grid' }, ...[false, ...(data.phone ? [true] : [])].flatMap((phone) =>
+    designs[0].screens.map((s, n) => el('section', {}, el('h3', { textContent: s.name + (phone ? ', on a phone' : '') }), copy(0, n, phone)))))]
   return [el('p', { textContent: data.intro ?? '' }), el('div', { className: 'grid' }, ...designs.map((d, i) => el('section', {},
     el('h2', { textContent: d.name }), el('p', { className: 'idea', textContent: d.idea }),
     ...d.screens.flatMap((s, n) => [el('h3', { textContent: s.name }), copy(i, n, false)]),
@@ -78,7 +80,7 @@ function references() {
     el('p', { textContent: r.note ?? '' }), el('a', { href: r.image, target: '_blank' }, el('img', { src: r.image, alt: `The interface of ${r.name}` })))))]
 }
 function draw() {
-  buttons('view', [...(designs.length ? [['compare', 'Side by side']] : []), ...(data.references?.length ? [['references', 'References']] : [])])
+  buttons('view', [...(designs.length ? [['compare', designs.length > 1 ? 'Side by side' : 'All screens']] : []), ...(data.references?.length ? [['references', 'References']] : [])])
   buttons('theme', themes.map((t) => [t, t[0].toUpperCase() + t.slice(1)]), state.view === 'compare' && themes.length > 1)
   main.replaceChildren(...(state.view === 'references' ? references() : compare()))
 }

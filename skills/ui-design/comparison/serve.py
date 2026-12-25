@@ -10,7 +10,7 @@ is added to every design's page on the way out, so there is nothing to copy or t
 
 It serves nothing and exits 1 when the user could not compare: designs.json is incomplete, a page
 does not open, a script fails, an image is missing, the bar is absent or leads to the wrong page,
-a link is dead, no other screen of its design leads to a screen, or no control of a page responds.
+a link is dead, no other page of its design leads to a page, or no control of a page responds.
 It does not judge the designs. Chrome must run outside the Claude Code sandbox; CHROME sets its path."""
 import argparse
 import html
@@ -206,15 +206,18 @@ def check(folder, browser):
             problems += [f'{name}: {what}' for what in page['errors']]
             problems += [f'{name}: cannot show {image}' for image in page['images'] if 'cannot load ' + image not in page['errors']]
             problems += [f'{name}: dead link to {urlsplit(link).path}' for link, status in page['links'].items() if status != 200]
-            following = urljoin(base, designs[(at + 1) % len(designs)]['screens'][n]['url'])
-            if page['bar'] != design['name']:
+            alone, after = len(designs) == 1, design['screens'][(n + 1) % len(urls)]
+            following = urljoin(base, after['url'] if alone else designs[(at + 1) % len(designs)]['screens'][n]['url'])
+            if page['bar'] != (design['screens'][n]['name'] if alone else design['name']):
                 problems.append(f'{name}: the bar is missing or names another design')
-            elif len(designs) > 1 and page['next'] != following:
-                problems.append(f'{name}: the bar does not lead to the same screen of the next design')
+            elif following != url and page['next'] != following:
+                problems.append(f'{name}: the bar does not lead to {urlsplit(following).path}')
             if page['controls'] and not page['responding']:
                 problems.append(f'{name}: none of its {page["controls"]} buttons and controls responds')
-            if len(urls) > 1 and not any(url in leads[other] for other in urls if other != url):
-                problems.append(f'{name}: no other screen of this design leads to it')
+            # A state is its page with another query: the page needs a way in, each state does not.
+            others = [other for other in urls if urlsplit(other).path != urlsplit(url).path]
+            if others and not any(urlsplit(link).path == urlsplit(url).path for other in others for link in leads[other]):
+                problems.append(f'{name}: no other page of this design leads to it')
     return list(dict.fromkeys(problems))
 
 
@@ -243,7 +246,7 @@ def main():
     base = f'http://localhost:{shown.server_port}/'
     if designs:
         print('live, with the bar: ' + urljoin(base, designs[0]['screens'][0]['url']))
-    print(('side by side: ' if designs else 'references: ') + base + 'compare.html', flush=True)
+    print(('side by side: ' if len(designs) > 1 else 'all screens: ' if designs else 'references: ') + base + 'compare.html', flush=True)
     try:
         shown.serve_forever()
     except KeyboardInterrupt:

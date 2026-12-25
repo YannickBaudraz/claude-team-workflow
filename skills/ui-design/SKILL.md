@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: Designs an epic's screens as much as its design tier asks, and records the epic's interface design. A new product or surface gets references for the look, 3 grey layouts to choose from, then 2 or 3 looks on the chosen layout, all judged on images; the chosen design is built in the real app and reviewed. New screens from existing patterns get one design, reviewed and confirmed.
+description: Designs an epic's screens as much as its design tier asks, and records the epic's interface design. A new product or surface gets references for the look, 3 grey layouts to choose from, then 2 or 3 looks on the chosen layout, all judged on images; the chosen design is completed in the same clickable pages, without app code, and reviewed. New screens from existing patterns get one design, reviewed and confirmed.
 argument-hint: "<epic>"
 disable-model-invocation: true
 ---
@@ -64,7 +64,9 @@ Read `REASONING.md`. Write the shared question and ranked criteria, from the job
 - for a product that has screens, images of its shell and nearest screens, and `decisions/existing-product.md`;
 - the paths of the `decisions/` files on layout, navigation, collections, records and actions.
 
-Each one gets its own idea beside it, and neither the other ideas nor this conversation, which would pull it towards them. It draws at once, with no written outline: static HTML at a desktop width, and at a phone width when the product targets phones, in greys, with one plain typeface and no icon set or decoration. The user will click through it: the screens lead to each other by links, and the main controls of its idea respond, with a small inline script and the sample data. Nothing is saved, and any other control can stay still. It shoots its pages, and hands back the images and the file.
+Each one gets its own idea beside it, and neither the other ideas nor this conversation, which would pull it towards them. It draws at once, with no written outline: static HTML at a desktop width, and at a phone width when the product targets phones, in greys, with one plain typeface and no icon set or decoration. The user will click through it: the screens lead to each other by links, and the main controls of its idea respond, as *What responds* says. Nothing is saved, and any other control can stay still. It shoots its pages, and hands back the images and the file.
+
+**What responds.** Pages drawn for the user need no framework and no build step. HTML and CSS open a menu, a dialog or a details block without a script. When a click changes what several parts of a page show, such as a filter, a sort or a selection, use Alpine.js over the sample data. Save its one file once in the prototype folder, at a named version, and load it from there in every page, so that the pages work without a network. Do not use React, the app's own framework, or scripts that write HTML by hand.
 
 Open every image. Have what is broken fixed before the user sees it.
 
@@ -72,7 +74,7 @@ Open every image. Have what is broken fixed before the user sees it.
 
 **Done when** `serve.py` passed on what the user saw, and they chose a layout from it, in its final arrangement.
 
-## 3. Settle the look, then build
+## 3. Settle the look, then complete it
 
 **Looks.** Give the chosen layout to two or three `general-purpose` subagents, all started in parallel. Each gets the images and the file of the layout, the references with what the user likes in each, the taste rules with their tests, the open words, the path of `CRAFT.md` and of the `decisions/` files on character, register, colour, type, density, form and icons, and the reference that leads it: one reference each, or a blend of what the user likes in several. All stay within the range the references span, and the user sees them from the calmest to the most expressive. Do not give it the name of the layout's idea: a look comes from the references and the job, never from acting out an idea. It keeps the layout, and what responds in it, and hands back the same screens with a finished look, in every theme, following `prefers-color-scheme`, with a few lines on its typeface roles, colour roles, how actions are treated and theme surfaces, each with its reason.
 
@@ -88,21 +90,22 @@ Looks can resemble each other. When two are nearly the same, show one. Never pus
 
 It answers `show` or `redo`, with what to change. Redo a look once. A look that still fails is dropped and the user is told. When none passes, say so, show the best one as not good enough, and ask what is missing.
 
-**Look stop.** Give the user the comparison: the URL of the first look, live, the side-by-side page with the references, and one plain sentence per look. Leave out typeface names, colour values and measures, unless they ask. Ask which look comes closest, with one option per look and one for none, and what they like and dislike in each, then settle the open words by pointing at what the images show. When their answer changes a look, change it and show it again. Go on once they say that one look is right.
+**Look stop.** Give the user the comparison: the URL of the first look, live, the side-by-side page with the references, and one plain sentence per look. Leave out typeface names, colour values and measures, unless they ask. Ask which look comes closest, with one option per look and one for none, and what they like and dislike in each, then settle the open words by pointing at what the images show. When their answer changes a look, edit that look in place, once, and show it again. Draw a second version only when the answer can be read in two ways that an image must settle, and only of the part in question. Go on once they say that one look is right.
 
-**Shared base.** Build in the real app, on the real route with the real data, as throwaway code by the rules of the `prototype` skill. Build one design: that skill's several variations and its switcher do not apply, because the user already chose. Start with data access, formats and validation, and settle once the conventions that are not design choices: locale, date and number formats. A builder that finds a conflict with the base reports it; reconcile reports before shooting.
+**Complete the design.** Once the look is settled, draw what the user has not seen yet, in the same pages as the look:
 
-**Serve.** Start the dev server so it fails rather than moving to another port, and confirm the URL serves this project before handing it on.
+- every other screen the epic adds or changes;
+- the states that need a design decision of their own, such as an empty list or a page that can only be read. A state is its screen opened with `?state=<name>`. One that only changes a few words, or repeats a pattern already drawn, is described in the interface design, not drawn.
 
-**Build.** Build the chosen design: every screen the epic adds or changes, and the states the jobs and taste rules depend on. Write down what stays out for the real build. A builder looks at its first screen as soon as it exists, compares it with the image the user chose, and checks the facts the jobs depend on at real window heights.
+The pages stay drawings that respond, as *What responds* in section 2 says, with the sample data in them. **Write no code of the app:** no call to its backend, no validation, no saving, nothing in its source folders. The tickets of step 11 build all of that, so building it here is doing it twice. Give each screen to its own subagent, all in parallel, or do it with one when little is left. They share the look's style files and extend them, without copying them. Then list the finished design alone in `designs.json`, with every screen and state, and run `serve.py`.
 
-**Done when** `serve.py` passed on what the user saw, they chose a look from it, and the chosen design renders on the real route in every theme the product ships.
+**Done when** `serve.py` passed on what the user saw, they chose a look from it, and it passes on the finished design, which holds every screen of the epic in every theme the product ships.
 
 ## 4. Take the screenshots
 
-Find how the project renders, taking the first that exists: a project skill that screenshots or runs the app, the run command in the project map or README, the `run` skill. When no browser tool is installed, stop and tell the user: installing one is their call.
+For a design drawn at tier A, shoot the pages `serve.py` serves, with `?bare=1` or `&bare=1` to hide the bar. For screens in the app, find how the project renders, taking the first that exists: a project skill that screenshots or runs the app, the run command in the project map or README, the `run` skill. When no browser tool is installed, stop and tell the user: installing one is their call.
 
-- **Shot list:** to compare layouts, looks or variants, only the screens and states the choice turns on. For the final design, or any screens with no variant to compare, every screen in every theme and width, and every state the jobs and the epic name. Script the clicks each state needs.
+- **Shot list:** to compare layouts, looks or variants, only the screens and states the choice turns on. For the final design, or any screens with no variant to compare, every screen in every theme and width, and every state drawn; for screens in the app, every state the jobs and the epic name. Script the clicks each state needs.
 - **Settings:** shoot in the target users' locale and time zone; capture window-height frames (top and scrolled) where layers are sticky or fixed; capture time-dependent states at the times `CRAFT.md` names; hide prototype-only controls.
 - **Check:** open every shot and confirm it shows the state its name says, at a size where that can be seen; retake any that does not.
 - Keep shots and helper scripts in a folder unique to this project and run.
@@ -121,16 +124,16 @@ Start a fresh `general-purpose` subagent. Give it the path of `REVIEWER.md`, the
 
 ## 6. Approve with the user
 
-Show the built screens, from the rendered evidence and not from earlier texts:
+Show the finished design, from the rendered evidence and not from earlier texts. Say which screens and states the user sees for the first time:
 
-- the URL, and the shots grouped by screen;
+- the URLs that `serve.py` printed, and the shots grouped by screen;
 - every difference from the layout and the look the user chose, with its reason;
 - **strains:** every taste rule or brief line the screens strain, with a measure, and every departure from an explicit brief line as "departs from: <line>";
 - every fix since the last review, what went unreviewed, and every open point.
 
-The user changes, swaps or drops parts, including parts of the layouts and looks they did not choose. Build the change, shoot it as the final design (section 4), and give it a fresh-eyes review of its state; tell the user this review is due before they approve. Repeat until the user approves.
+The user changes, swaps or drops parts, including parts of the layouts and looks they did not choose. Draw the change, shoot it as the final design (section 4), and give it a fresh-eyes review of its state; tell the user this review is due before they approve. Repeat until the user approves.
 
-**Done when** the user approves the built design, and its final state has been reviewed.
+**Done when** the user approves the finished design, and its final state has been reviewed.
 
 ## 7. Record the direction
 
@@ -152,7 +155,7 @@ New screens built from existing patterns: one structure and one look, which exte
 
 - **Develop one direction.** Read `REASONING.md` and `CRAFT.md`. Write the question, the ranked criteria, and one direction with every field of the direction format. Name the existing screen or pattern that each new screen builds on. Take each surface decision from the visual direction; one it does not answer is an open choice, shown at the confirmation.
 - **Stop when a screen needs a pattern the product does not have.** Its tier is then A: settle it with the user as section 1 says, and take the full run.
-- **Build it** as *Shared base* and *Serve* in section 3 say. The layout and look stops do not apply: the user sees the built screens at the confirmation.
+- **Render it in the app**, on a prototype branch, from the components it already has, with sample data written in the page: no call to the backend, no validation, no saving. The tickets of step 11 build those. Start the dev server so it fails rather than moving to another port, and confirm the URL serves this project. The layout and look stops do not apply: the user sees the screens at the confirmation.
 - **Shoot and review it** as the final design, as sections 4 and 5 say: one fresh-eyes review, with its blockers and majors fixed and verified.
 - **Confirm it once.** Show the user the URL, the shots, one plain sentence on the idea, the open words and choices, the fixes made since the review and every finding still open. When they ask for a change, make it, shoot it, have its state reviewed again, and show it again. Their yes is the approval: section 7 writes the approval line from it, once the client's decision is in when the contract asks for one, and nothing else waits on a gate.
 

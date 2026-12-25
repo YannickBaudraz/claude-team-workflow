@@ -68,7 +68,7 @@ class Comparison(unittest.TestCase):
 
     def test_screens_that_no_link_joins_are_named(self):
         self.write('a/list.html', LIST.replace('href="item.html"', 'href="#"'))
-        self.assertEqual(self.check(), ['A. First, Item: no other screen of this design leads to it'])
+        self.assertEqual(self.check(), ['A. First, Item: no other page of this design leads to it'])
 
     def test_a_script_that_navigates_counts_as_a_link(self):
         self.write('a/list.html', LIST.replace('<a href="item.html">Item</a>', '<button onclick="location.href=\'item.html\'">Item</button>'))
@@ -93,6 +93,11 @@ class Comparison(unittest.TestCase):
     def test_a_page_that_removes_the_bar_is_named(self):
         self.write('a/item.html', ITEM.replace('</html>', "<script>setInterval(() => document.querySelectorAll('body > div').forEach(el => el.remove()), 5)</script></html>"))
         self.assertEqual(self.check(), ['A. First, Item: the bar is missing or names another design'])
+
+    def test_a_finished_design_passes_with_its_states(self):
+        self.data['designs'].pop()
+        self.data['designs'][0]['screens'].insert(1, {'name': 'List, empty', 'url': 'a/list.html?state=empty'})
+        self.assertEqual(self.check(), [])
 
     def test_designs_with_different_screens_are_refused(self):
         self.data['designs'][1]['screens'].pop()
