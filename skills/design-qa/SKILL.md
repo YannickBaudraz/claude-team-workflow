@@ -18,7 +18,7 @@ It judges the built screens the way `/ui-design` judged its variants, with the s
 - A ticket opened before the date the tracker doc gives for that line can lack it. In that case, take the states from its story and the PRD, and list them to the user.
 - If the ticket's epic has no interface design, or the ticket has no epic, the ticket has no such line. In that case, take the states from the diff and from the before-and-after pairs in the pull request's body, and list them to the user.
 - Find the rules the screens are judged against, and note where each one comes from:
-  - The epic's interface design, where the project map puts interface designs. It gives each named screen's job, the taste rules with their tests, and the approved direction.
+  - The epic's interface design, where the project map puts interface designs. It gives each named screen's job, the taste rules with their tests, the approved direction, and the approved image of each screen and state.
   - If the epic has no interface design for those screens, the product's visual direction gives the taste rules with their tests. Without a visual direction, there are no taste rules. Each screen's job then comes from the ticket.
   - The craft floor, `~/.claude/skills/ui-design/CRAFT.md`, applies always.
 
@@ -41,7 +41,7 @@ Start one `general-purpose` subagent. Give it these items and nothing else:
 
 The diff, the ticket's discussion and this conversation bias a reviewer towards the work, so it gets none of them.
 
-If the epic has an interface design, also compare each shot with it yourself. A difference is a finding unless the pull request names it as a deviation that the user approved. If it changes what the screen's job needs first, the finding is a major. Otherwise, it is a minor.
+If the epic has an interface design, also compare each shot with it yourself: with the approved image of the same state, width and theme, side by side, when it has images, and with its text. The data can differ, and the arrangement, the emphasis and the values cannot. The subagent does not get the approved images: it would pass whatever matches them. A difference is a finding unless the pull request names it as a deviation that the user approved. If it changes what the screen's job needs first, the finding is a major. Otherwise, it is a minor.
 
 **Done when** the subagent's findings and your own comparison are in one list, ranked as `REVIEWER.md` ranks them.
 

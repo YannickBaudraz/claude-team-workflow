@@ -20,7 +20,7 @@ Sections 1 to 7 are the full run, which tier A takes. Tier B takes the shorter p
 
 Name no model when you start a subagent, so each one runs on the session's own: the user chooses from their work.
 
-The user decides; the skill shows. **Never ask the user to judge a look or a layout from words**: show it first, then ask. In words, ask only what words can settle, such as a fact, a format, a term or something to avoid. Ask every question with the question tool (AskUserQuestion), never as a list in a message: offer the likely answers as options, and the user can always type their own. What they need to know first, such as the page to open, goes in the message before it. Every point the user has not decided (an open taste word, a recommendation taken while they were away, a finding set aside) stays visible as open, labelled as the skill's reading, until they decide it.
+The user decides; the skill shows. **Never ask the user to judge a look, a layout or a change to one from words**: show it first, then ask. In words, ask only what words can settle, such as a fact, a format, a term or something to avoid. Ask every question with the question tool (AskUserQuestion), never as a list in a message: offer the likely answers as options, and the user can always type their own. What they need to know first, such as the page to open, goes in the message before it. Every point the user has not decided (an open taste word, a recommendation taken while they were away, a finding set aside) stays visible as open, labelled as the skill's reading, until they decide it.
 
 ## 1. Load the jobs and the taste rules
 
@@ -90,7 +90,7 @@ Looks can resemble each other. When two are nearly the same, show one. Never pus
 
 It answers `show` or `redo`, with what to change. Redo a look once. A look that still fails is dropped and the user is told. When none passes, say so, show the best one as not good enough, and ask what is missing.
 
-**Look stop.** Give the user the comparison: the URL of the first look, live, the side-by-side page with the references, and one plain sentence per look. Leave out typeface names, colour values and measures, unless they ask. Ask which look comes closest, with one option per look and one for none, and what they like and dislike in each, then settle the open words by pointing at what the images show. When their answer changes a look, edit that look in place, once, and show it again. Draw a second version only when the answer can be read in two ways that an image must settle, and only of the part in question. Go on once they say that one look is right.
+**Look stop.** Give the user the comparison: the URL of the first look, live, the side-by-side page with the references, and one plain sentence per look. Leave out typeface names, colour values and measures, unless they ask. Ask which look comes closest, with one option per look and one for none, and what they like and dislike in each, then settle the open words by pointing at what the images show. When their answer changes a look, edit that look in place, once, check it as *Changes* in section 6 says, and show it again. Draw a second version only when the answer can be read in two ways that an image must settle, and only of the part in question. Go on once they say that one look is right.
 
 **Complete the design.** Once the look is settled, draw what the user has not seen yet, in the same pages as the look:
 
@@ -131,9 +131,16 @@ Show the finished design, from the rendered evidence and not from earlier texts.
 - **strains:** every taste rule or brief line the screens strain, with a measure, and every departure from an explicit brief line as "departs from: <line>";
 - every fix since the last review, what went unreviewed, and every open point.
 
-The user changes, swaps or drops parts, including parts of the layouts and looks they did not choose. Draw the change, shoot it as the final design (section 4), and give it a fresh-eyes review of its state; tell the user this review is due before they approve. Repeat until the user approves.
+**Changes.** The user changes, swaps or drops parts, including parts of the layouts and looks they did not choose.
 
-**Done when** the user approves the finished design, and its final state has been reviewed.
+- **A change you propose**, such as the fix of a minor finding, is drawn before you offer it. The user chooses between the image before and the image after.
+- **A change of colour, weight or size** can move what stands out. On the new image, in every theme, check that what the screen's job needs first still stands out first. When it does not, show the user a version that keeps the order beside the one they asked for, and say why.
+
+Draw each change, shoot it as the final design (section 4), and give the screens it touches a fresh-eyes review.
+
+**Ask for the approval last**, once no change is waiting and the review has seen every one. Never put it in the same question as a change still to make. A visible change after the approval opens it again: draw it, have it reviewed, and ask again.
+
+**Done when** the user approves the finished design as they last saw it, and that state has been reviewed.
 
 ## 7. Record the direction
 
@@ -143,11 +150,18 @@ Say at the top what the user did not decide: open words, the skill's readings, c
 
 When the product has no visual direction yet, also write its **visual direction** where the project map puts it: the taste rules with their tests, and the approved direction's surface decisions (typeface roles, colour roles, how actions are treated, theme surfaces), each with its reason. Later epics read it in section 1 and keep to it.
 
+Words alone do not keep a design, so keep it exactly, on the main branch with the documents:
+
+- **The approved images:** every screen and state drawn, in every theme and width, in a folder named after the epic beside its interface design. Name each one `<screen or state>-<width>-<theme>`, as WebP when the screenshot tool can write it, and name its image beside each screen and state in the interface design. When a change is approved later, replace its images.
+- **The exact values**, when the app does not hold them yet: colours in every theme, type styles, spacing, corners, borders and shadows, as CSS custom properties taken from the look's own style file, never typed again by hand. They go in one CSS file beside the visual direction, which links to it. Its first line says that the build turns it into the app's theme, which then replaces it.
+
+When the project map puts these documents outside the repo, both go in the repo's `docs/interface/`, and the documents link to them.
+
 When the user approves, end each document with the line `Approved by <their name> on <date>`. For a client project whose contract has the client approve the interface design or the visual direction, write that line only once the client's decision is recorded in writing, through the documentation tool's approval feature or an email or ticket kept as evidence, and link it beside the line. In a public repo, name the client's approver by role only, and link where the map's Client section keeps the client's details, without quoting the evidence.
 
-The build at step 11 reads the screens and states each ticket names, and compares its screenshots with the interface design. At step 12, `/design-qa` reviews the built screens with `REVIEWER.md`, the same way.
+The build at step 11 reads the screens and states each ticket names, starts from the exact values, and compares its screenshots with the approved images. At step 12, `/design-qa` reviews the built screens with `REVIEWER.md`, the same way, and compares them with those images.
 
-**Done when** the interface design, and the visual direction when the product had none, are written with their approval lines and the prototype pointer, and the main branch holds none of the prototype.
+**Done when** the interface design, and the visual direction when the product had none, are written with their approval lines and the prototype pointer, the images and the values are beside them and match the approved state, and the main branch holds none of the prototype's pages.
 
 ## At tier B
 
