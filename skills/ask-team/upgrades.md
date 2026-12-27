@@ -162,3 +162,11 @@ Kind: file edit
 Changes: the CI file that runs the test guards
 
 1. Only for a project on GitHub whose CI file runs `test-guards.py` on `pull_request_target`: change that event to `pull_request`, with the same types, and make the job's checkout take the base branch, with `ref: ${{ github.event.pull_request.base.ref }}`, as the workflow repo's `.github/workflows/test-guards.yml` does. GitHub blocks the old event on public repositories by default, so the check never starts there. If the file runs other jobs on `pull_request_target`, move only the test guards' job, into a file of its own.
+
+## Design tiers
+
+Kind: file edit
+Changes: the definition of done
+
+1. When the definition of done has a line on matching the interface design that does not name the visual direction, replace it with the template's.
+2. Edit no PRD. The router sends an epic whose Interface line names screens and no design tier to `/ui-design`, which settles the tier with the user, unless the epic's interface design is already approved.
