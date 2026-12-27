@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- The designs side by side, and the references. serve.py serves it with the folder that holds designs.json.
+Pressing a design opens its own page, live, where switcher.js shows the bar that moves between designs.
+designs.json: {
+  "title": "...", "intro": "what to judge now",
+  "designs" (leave out to show references alone): [{ "name": "A. ...", "idea": "one plain sentence", "screens": [{ "name": "Invoices", "url": "a/list.html" }] }],
+  "desktop": 1440, "phone": 375 (leave out when the product has no phone width), "themes": ["light", "dark"] (leave out for grey layouts),
+  "references": [{ "name": "...", "image": "references/x.png", "link": "https://...", "note": "what to look at" }]
+}
+A design follows prefers-color-scheme: this page sets it for its copies. Every design has the same screens, in the same order. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Compare designs</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #1b1b1b; background: #ddd; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+  header { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid #999; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+  h1 { font-size: 18px; margin: 0; } h2 { font-size: 20px; margin: 0; } h3 { font-size: 15px; margin: 16px 0 6px; } p { margin: 0 0 8px; max-width: 75ch; }
+  .set { display: flex; } .set[hidden] { display: none; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid #666; background: #fff; color: inherit; cursor: pointer; margin-left: -1px; }
+  button[aria-pressed=true] { background: #1b1b1b; color: #fff; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #0a58ca; outline-offset: 2px; }
+  main { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .idea { min-height: 3em; }
+  .frame { position: relative; overflow: hidden; border: 1px solid #777; background: #fff; }
+  .frame iframe { border: 0; transform-origin: 0 0; pointer-events: none; }
+  .frame .open { position: absolute; inset: 0; }
+  .frame .open span { position: absolute; right: 8px; bottom: 8px; background: #1b1b1b; color: #fff; padding: 4px 10px; }
+  .phone { width: 45%; }
+  img { width: 100%; display: block; border: 1px solid #777; background: #fff; }
+</style>
+<header>
+  <h1></h1>
+  <div class="set" id="view" role="group" aria-label="View"></div>
+  <div class="set" id="theme" role="group" aria-label="Theme"></div>
+</header>
+<main></main>
+<script type="module">
+const data = await (await fetch('designs.json', { cache: 'no-store' })).json()
+const designs = data.designs ?? []
+const main = document.querySelector('main'), wide = data.desktop ?? 1440, themes = data.themes ?? ['light']
+const state = { view: designs.length ? 'compare' : 'references', theme: themes[0], ...Object.fromEntries(new URLSearchParams(location.hash.slice(1))) }
+document.title = document.querySelector('h1').textContent = data.title
+
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+const go = (change) => { Object.assign(state, change); history.replaceState(null, '', '#' + new URLSearchParams(state)); draw() }
+
+function buttons(id, options, shown = options.length > 1) {
+  const box = document.getElementById(id); box.hidden = !shown
+  box.replaceChildren(...options.map(([value, label]) => {
+    const b = el('button', { type: 'button', textContent: label, onclick: () => { go({ [id]: value }); document.querySelector(`#${id} [aria-pressed=true]`)?.focus() } })
+    b.setAttribute('aria-pressed', state[id] === value); return b }))
+}
+function frame(design, screen, width) {
+  const f = el('iframe', { src: design.screens[screen].url, title: `${design.name}, ${design.screens[screen].name}`, loading: 'lazy' })
+  f.style.colorScheme = state.theme; if (width) f.style.width = width + 'px'; return f
+}
+// A small live copy of a screen; pressing it opens the design at full size.
+function copy(i, screen, phone) {
+  const width = phone ? data.phone : wide, height = phone ? 780 : 900, design = designs[i]
+  const f = frame(design, screen, width); f.style.height = height + 'px'; f.tabIndex = -1
+  const open = el('a', { className: 'open', href: design.screens[screen].url }, el('span', { textContent: 'Open' }))
+  open.setAttribute('aria-label', `Open ${f.title}`)
+  const box = el('div', { className: phone ? 'frame phone' : 'frame' }, f, open)
+  new ResizeObserver(() => { const s = box.clientWidth / width; f.style.transform = `scale(${s})`; box.style.height = height * s + 'px' }).observe(box)
+  return box
+}
+function compare() {
+  if (designs.length === 1) return [el('p', { textContent: data.intro ?? '' }), el('div', { className: 'grid' }, ...[false, ...(data.phone ? [true] : [])].flatMap((phone) =>
+    designs[0].screens.map((s, n) => el('section', {}, el('h3', { textContent: s.name + (phone ? ', on a phone' : '') }), copy(0, n, phone)))))]
+  return [el('p', { textContent: data.intro ?? '' }), el('div', { className: 'grid' }, ...designs.map((d, i) => el('section', {},
+    el('h2', { textContent: d.name }), el('p', { className: 'idea', textContent: d.idea }),
+    ...d.screens.flatMap((s, n) => [el('h3', { textContent: s.name }), copy(i, n, false)]),
+    ...(data.phone ? d.screens.flatMap((s, n) => [el('h3', { textContent: s.name + ', on a phone' }), copy(i, n, true)]) : []))))]
+}
+function references() {
+  return [el('div', { className: 'grid' }, ...data.references.map((r) => el('section', {}, el('h2', {}, r.link ? el('a', { href: r.link, target: '_blank', rel: 'noopener', textContent: r.name }) : r.name),
+    el('p', { textContent: r.note ?? '' }), el('a', { href: r.image, target: '_blank' }, el('img', { src: r.image, alt: `The interface of ${r.name}` })))))]
+}
+function draw() {
+  buttons('view', [...(designs.length ? [['compare', designs.length > 1 ? 'Side by side' : 'All screens']] : []), ...(data.references?.length ? [['references', 'References']] : [])])
+  buttons('theme', themes.map((t) => [t, t[0].toUpperCase() + t.slice(1)]), state.view === 'compare' && themes.length > 1)
+  main.replaceChildren(...(state.view === 'references' ? references() : compare()))
+}
+draw()
+</script>
+</html>

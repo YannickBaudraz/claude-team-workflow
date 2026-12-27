@@ -4,7 +4,7 @@ The domain terms this repo's code uses, one entry per term. It starts empty and 
 
 **Bounded lane**: The lane for a change that is one ticket's worth of work, built through the per-ticket loop. It sits above the trivial lane, a one-sentence diff, and below the small-feature lane of two to five tickets.
 
-**Design tier**: How much interface design an epic gets, named on its PRD's Interface line. Tier A, a new product or surface, explores three directions; tier B, new screens from existing patterns, develops one; tier C, a change to existing screens within their patterns, has no design step. A product with no approved visual direction is always at tier A.
+**Design tier**: How much interface design an epic gets, named on its PRD's Interface line. Tier A, a new product or surface, chooses among three layouts and then among looks; tier B, new screens from existing patterns, develops one design; tier C, a change to existing screens within their patterns, has no design step. A product with no approved visual direction is always at tier A.
 
 **Door**: How cheaply a change can be undone, recorded with its reason in the change's risk class. A two-way door can be rolled back cheaply, while a one-way door cannot, such as a data migration, auth, payments, a public API or file format others depend on, deleting or exposing user data, or removing or moving something users rely on.
 
