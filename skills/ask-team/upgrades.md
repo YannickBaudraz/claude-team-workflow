@@ -170,3 +170,12 @@ Changes: the definition of done
 
 1. When the definition of done has a line on matching the interface design that does not name the visual direction, replace it with the template's.
 2. Edit no PRD. The router sends an epic whose Interface line names screens and no design tier to `/ui-design`, which settles the tier with the user, unless the epic's interface design is already approved.
+
+## The architecture description's place
+
+Kind: file edit
+Changes: the project map, `CLAUDE.md` or `AGENTS.md`
+
+1. Unless the map already has an Architecture description row, add it from `templates/project-map.md`. When the repo already keeps a file as its architecture description, under any name, the row points to that file. Ask the user to confirm the place, as setup step 3 does. Write no `ARCHITECTURE.md`.
+2. Unless the repo's `CLAUDE.md` or `AGENTS.md` already points to the project map, add the pointer from the template as setup step 4 does.
+3. Unless that file already names the architecture description's file, add the pointer's line on it under the pointer to the map.

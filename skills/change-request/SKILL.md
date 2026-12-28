@@ -15,7 +15,7 @@ Step numbers below are the main flow's, in `~/.claude/skills/ask-team/FLOW.md`; 
 
 ## 1. Read the state
 
-Read the project map (the repo's `CLAUDE.md` or `AGENTS.md` points to it) and the tracker doc it names, with its label names, then find the solution brief, the roadmap, and each open epic with the step it has reached. When the argument is an issue, read it with its comments: a triage brief or a spike's answer there counts as the interview, and the change goes straight to sizing.
+Read the project map (the repo's `CLAUDE.md` or `AGENTS.md` points to it) and the tracker doc it names, with its label names, then find the solution brief, the roadmap, and each open epic with the step it has reached. When the map has an Architecture description row and its file exists, read that file for section 4. When the argument is an issue, read it with its comments: a triage brief or a spike's answer there counts as the interview, and the change goes straight to sizing.
 
 With no project map yet, the user types `/project-setup`, then `/setup-matt-pocock-skills`, in this session, and the change continues once the tracker exists. When the user is not sure the change is worth doing, the interview without docs (section 3) comes before setup, and a dropped change ends there.
 
@@ -43,6 +43,8 @@ A change dropped here leaves nothing behind: no issue, no note.
 Done when the user confirms a shared understanding and you can name the change's size.
 
 ## 4. Size and place
+
+When section 1 found an architecture description, compare the change with it before you propose a size: which deployable units, data stores, outside systems, trust boundaries and invariants does it touch, and what else depends on them? Tell the user what you found. When the change alters one of them, say so in the issue that section 5 writes, or only on the private record when the change is on the private path.
 
 Propose the size, as Size the request defines it in the router, and where the change goes:
 

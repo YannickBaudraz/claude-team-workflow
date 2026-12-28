@@ -41,7 +41,7 @@ Only for a project whose kind is client; delete this section otherwise. When the
 | Accounts and secrets | <who owns each>. The client's own accounts are used where possible, for monitoring and backups too. |
 | Incident contact | <role, and the name; in a public repo, the role only, the name kept where the section links>; <the contract's notification window, or none>. On every client project, the developer tells this contact of an incident within the contract's window, when the contract sets one. Where the developer processes the client's data for the client, the developer tells this contact without undue delay, or within the contract's window when it is shorter. To be confirmed with legal advice, outside the workflow. |
 | Support and response terms | <the support hours, the response time the contract promises (one that one person can keep), and who answers>; copied into the definition of done |
-| At handover | <the documents the client keeps, and where>, with, once each exists, ARCHITECTURE.md, the runbooks, the postmortems, the last restore drill's record and the access inventory; <who operates the product afterwards>; every access to the client's accounts and data is removed |
+| At handover | <the documents the client keeps, and where>, with, once each exists, the architecture description, the runbooks, the postmortems, the last restore drill's record and the access inventory; <who operates the product afterwards>; every access to the client's accounts and data is removed |
 
 ## Where each kind of document lives
 
@@ -58,6 +58,7 @@ One row per kind of document this project produces. When a new kind appears, dec
 | Visual direction | | | | |
 | Design docs | | | | |
 | ADRs | | | | |
+| Architecture description | repo: `ARCHITECTURE.md` | | architect | Every build session reads it with the ADRs. It is written once there is a running system to describe. |
 | Epics, stories and tickets | issue tracker | | | |
 | Definition of done | | | | |
 | Coding standards | repo: `CODING_STANDARDS.md` | | developers | The reviewer reads it with the diff. |
@@ -77,12 +78,14 @@ The team workflow's commit that this project was set up with or last upgraded to
 
 ## Pointer for the repo
 
-Put this in the repo's `CLAUDE.md` (or `AGENTS.md`), whichever exists, when this map lives outside the repo:
+Put this in the repo's `CLAUDE.md` (or `AGENTS.md`), whichever exists, in every project, wherever this map lives. When the Architecture description row names another file, name that one here:
 
 ```markdown
 ## Project map
 
 Tools, and where each kind of document lives: <link to this map>.
+
+How the system stands today, once the file exists: `ARCHITECTURE.md`.
 ```
 
 ## Writing line for the repo

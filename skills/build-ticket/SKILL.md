@@ -13,7 +13,7 @@ One ticket, one branch, one pull request: the developer's role on a team. Review
 
 - Read the project map (the repo's `CLAUDE.md` or `AGENTS.md` points to it) and the tracker doc, `docs/agents/issue-tracker.md`.
 - Fetch the ticket: its body, acceptance criteria, comments, parent story or epic, and blockers. State its title to the user. When a blocker is still open, stop and say which.
-- Read `GLOSSARY.md`, the ADRs touching this area, and the coding standards and definition of done where the project map puts them.
+- Read `GLOSSARY.md`, the ADRs touching this area, and the coding standards and definition of done where the project map puts them. When the map has an Architecture description row and its file exists, read that file too. Its Invariants section, when it has one, binds this ticket. A project without the row or the file is not blocked.
 - **Screens and states.** If the ticket's epic has an interface design, read the ticket's `Screens and states:` line. Then read only those screens and states in the epic's interface design, and the product's visual direction when it has one, both where the project map puts them. If the line reads `none`, the ticket touches no screen.
   - **Without that line, stop.** The ticket is not ready. Tell the user to add the line, with the screens and states of the interface design that the ticket builds, or `none`.
   - The exception is a ticket opened before the date the tracker doc gives for that line. Take its screens from its story and the PRD, and name them in the pull request's body.
