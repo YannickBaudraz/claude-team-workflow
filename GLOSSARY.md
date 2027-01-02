@@ -2,6 +2,8 @@
 
 The domain terms this repo's code uses, one entry per term. It starts empty and grows as terms come up.
 
+**Architecture description**: The short file that says how a project's system stands today, `ARCHITECTURE.md` by default. It holds what the code does not show, such as trust boundaries and invariants, and it links the decisions instead of repeating them.
+
 **Bounded lane**: The lane for a change that is one ticket's worth of work, built through the per-ticket loop. It sits above the trivial lane, a one-sentence diff, and below the small-feature lane of two to five tickets.
 
 **Design tier**: How much interface design an epic gets, named on its PRD's Interface line. Tier A, a new product or surface, explores three directions; tier B, new screens from existing patterns, develops one; tier C, a change to existing screens within their patterns, has no design step. A product with no approved visual direction is always at tier A.
